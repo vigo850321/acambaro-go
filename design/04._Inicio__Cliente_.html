@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acámbaro Go — Inicio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="81f99f9a6169854d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF3E8',
+        'on-primary-container': '#14532D',
+        'brand-orange': '#F97316',
+        'on-brand-orange': '#1E1B14',
+        'secondary': '#C2410C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE6',
+        'on-secondary-container': '#783200',
+        'tertiary': '#1B8A4B',
+        'on-tertiary': '#0A0A0A',
+        'surface': '#FFF8EC',
+        'surface-dim': '#F7F0E4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFFDF8',
+        'surface-container': '#F7F0E4',
+        'surface-container-high': '#EFE6D5',
+        'on-surface': '#00210D',
+        'on-surface-variant': '#404941',
+        'outline': '#717970',
+        'outline-variant': '#DCE5DA',
+        'success': '#14532D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+    <!-- Header -->
+    <header class="bg-primary text-on-primary px-page-margin pt-4 pb-5 rounded-b-xl shadow-sm flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" class="flex items-center gap-2 text-left min-h-[44px]">
+          <span class="w-9 h-9 rounded-full bg-brand-orange text-on-brand-orange flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+          </span>
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Entregar en · Zona 1 Centro ($25)</p>
+            <div class="flex items-center gap-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Calle Hidalgo #142</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </div>
+          </div>
+        </button>
+        <a href="../06-cart/Cart.html" aria-label="Ver carrito con 2 productos" class="relative w-11 h-11 rounded-full bg-surface-container-lowest/15 text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_cart</span>
+          <span class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-sm font-bold flex items-center justify-center tabular-nums">2</span>
+        </a>
+      </div>
+
+      <!-- Greeting -->
+      <div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">
+          ¡Hola, Mariana! ¿Qué se te antoja hoy?
+        </h1>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-[20px]" aria-hidden="true">search</span>
+        <input id="homeSearchInput" type="search" placeholder="Buscar tacos, pan de Acámbaro, farmacia..." class="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-full bg-surface-container-lowest text-on-surface border-0 focus:ring-2 focus:ring-brand-orange font-body text-body-md">
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-5">
+      <!-- Category Chips -->
+      <section aria-label="Categorías">
+        <div id="homeCategoryBar" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" data-category="all" aria-pressed="true" class="home-cat-chip shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md font-bold">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restaurant</span>
+            <span data-design-text-token="label-md">Comida</span>
+          </button>
+          <button type="button" data-category="antojitos" aria-pressed="false" class="home-cat-chip shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-md">Antojitos</span>
+          </button>
+          <button type="button" data-category="panaderia" aria-pressed="false" class="home-cat-chip shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">bakery_dining</span>
+            <span data-design-text-token="label-md">Panadería</span>
+          </button>
+          <button type="button" data-category="abarrotes" aria-pressed="false" class="home-cat-chip shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-md">Abarrotes</span>
+          </button>
+          <button type="button" data-category="farmacia" aria-pressed="false" class="home-cat-chip shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">medication</span>
+            <span data-design-text-token="label-md">Farmacia</span>
+          </button>
+          <a href="../09-mandado/Mandado.html" class="shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">two_wheeler</span>
+            <span data-design-text-token="label-md">Mandados</span>
+          </a>
+          <a href="../21-mototaxi-booking/MototaxiBooking.html" class="shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-md font-bold">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_motorsports</span>
+            <span data-design-text-token="label-md">Moto-taxi</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Promo Banner -->
+      <section class="rounded-xl overflow-hidden bg-primary text-on-primary shadow-md relative">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj4iCP6Oih9K2Dge8X4HBGQf3LNN2YX-DTGD_OmQgPJEv-U34P10kU3uobDzpbG2oZcBgMEcF4l3mdRKlHHHLzHeLj2-3Y5AhK2JEMZRuQLrTj1knpEUMCYwxgTooUSNwKLPabHfUM8P49N6tiz_jxmV1QCj9U46VWhIWilUcn5lDKh6CKAFr9nTPifUvtbKF7YTo5ScZiwSmIROkZDmWT9gIx573La6Ro4j4pSrHZ220KcmgBgNBQOkhb" alt="Envío desde $25 MXN" class="w-full h-36 object-cover" data-stitch-original-src="fc705eb6e45c4f13===../../uploads/gemini_generated_image_b1ed477c16c922c1-65cdce.jpg">
+        <div class="p-4 flex items-center justify-between gap-3 bg-primary">
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-primary font-bold">Envío desde $25 MXN</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Mismo precio que en el local · IVA incluido</p>
+          </div>
+          <span class="shrink-0 px-3 py-1 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-sm font-bold">Zona 1</span>
+        </div>
+      </section>
+
+      <!-- Boosted Products Strip -->
+      <section class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Platillos destacados</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm font-bold">Recomendados</span>
+        </div>
+        <div class="flex gap-3 overflow-x-auto pb-1">
+          <a href="../05-business-detail/BusinessDetail.html" class="w-56 shrink-0 bg-surface-container-lowest rounded-xl p-2.5 shadow-sm border border-brand-orange/60 flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0dZ5ZIPxkpXyYz0U-SD7LYOy_EFaMNWWbLvaq-Ds_c_7RmpbZC8bwlcpb2FLDk8d_6lMVntgZ9N245hmn2udOOs5Mn4ZqEAxXzmgzR6Ttxtpjd-zmRwNhXyuAT0_584S4EoLHlZc7Nn7sCSpoBriISYEBn-i-b4JMScf4bSPzgxzVsL758QgJMlX3YWtISAhha2X4iphnkbE-Oj0ggDFaY8hwVyDrr0bYavhwp3I3Su0hb3wJTGiBcL8A0w" alt="Orden de 5 Tacos al Pastor" class="w-16 h-16 rounded-lg object-cover shrink-0" data-stitch-original-src="3ea7e7f8d3e885f0===../../images/food_tacos_pastor.jpg">
+            <div class="min-w-0">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-sm font-bold mb-0.5">Destacado</span>
+              <p class="font-title text-label-md text-on-surface font-semibold leading-tight">5 Tacos al Pastor</p>
+              <p class="font-label text-label-sm text-primary font-bold tabular-nums">$85.00 MXN</p>
+            </div>
+          </a>
+          <a href="../05-business-detail/BusinessDetail.html" class="w-56 shrink-0 bg-surface-container-lowest rounded-xl p-2.5 shadow-sm border border-outline-variant/60 flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7w8DhN_w7A-5CKSjylS_JBJoQbzjaYgHtuWwFMzMDdiC_NCZDgXfO1TKWaIagCU6lWdtAtogeLhH_ymIpu-zXNa1qiP4MtOctSb0tNvHMR-JzWX4dsMQ6STZrnXbNe52yfSja3aWJIkxg9RUFS_VfRrNevGCmerFRTHY7ZDbQGO9jd2pW6ZaaAhDsGtF2OC-igs2fxT76LsCuje8nCUPkgy_THgRfn6O9vrp6XQvZYXRMaTWufie8cKlM" alt="Pan Grande de Acámbaro" class="w-16 h-16 rounded-lg object-cover shrink-0" data-stitch-original-src="329881aff0616882===../../images/food_pan_acambaro.jpg">
+            <div class="min-w-0">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm font-bold mb-0.5">Destacado</span>
+              <p class="font-title text-label-md text-on-surface font-semibold leading-tight">Pan Grande Tradicional</p>
+              <p class="font-label text-label-sm text-primary font-bold tabular-nums">$38.00 MXN</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Locales List -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Locales cerca de ti</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary-container px-2.5 py-1 rounded-full">0% de comisión a locales</span>
+        </div>
+
+        <!-- Business 1 (Destacado / Boosted) -->
+        <a href="../05-business-detail/BusinessDetail.html" data-business-card data-cat="antojitos" data-search="taqueria el portal tacos pastor gringas aguas" data-component-id="card-business-1" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-md border-2 border-brand-orange flex flex-col">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0dZ5ZIPxkpXyYz0U-SD7LYOy_EFaMNWWbLvaq-Ds_c_7RmpbZC8bwlcpb2FLDk8d_6lMVntgZ9N245hmn2udOOs5Mn4ZqEAxXzmgzR6Ttxtpjd-zmRwNhXyuAT0_584S4EoLHlZc7Nn7sCSpoBriISYEBn-i-b4JMScf4bSPzgxzVsL758QgJMlX3YWtISAhha2X4iphnkbE-Oj0ggDFaY8hwVyDrr0bYavhwp3I3Su0hb3wJTGiBcL8A0w" alt="Taquería El Portal" class="w-full h-36 object-cover" data-stitch-original-src="3ea7e7f8d3e885f0===../../images/food_tacos_pastor.jpg">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm shadow-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">0% comisión</span>
+            </span>
+            <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-sm font-bold shadow-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">campaign</span>
+              <span>Destacado</span>
+            </span>
+          </div>
+          <div class="p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Taquería El Portal</h3>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-on-surface tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                4.9
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tacos al pastor, gringas y aguas frescas · Mismo precio que en el local</p>
+            <div class="flex items-center gap-3 pt-1 font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span class="inline-flex items-center gap-1 text-primary font-semibold">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                20–30 min
+              </span>
+              <span>·</span>
+              <span>Envío Zona 1: $25 MXN</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Business 2 -->
+        <a href="../05-business-detail/BusinessDetail.html" data-business-card data-cat="panaderia" data-search="panaderia la espiga pan grande acambaro conchas bolillos" data-component-id="card-business-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/50 flex flex-col">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7w8DhN_w7A-5CKSjylS_JBJoQbzjaYgHtuWwFMzMDdiC_NCZDgXfO1TKWaIagCU6lWdtAtogeLhH_ymIpu-zXNa1qiP4MtOctSb0tNvHMR-JzWX4dsMQ6STZrnXbNe52yfSja3aWJIkxg9RUFS_VfRrNevGCmerFRTHY7ZDbQGO9jd2pW6ZaaAhDsGtF2OC-igs2fxT76LsCuje8nCUPkgy_THgRfn6O9vrp6XQvZYXRMaTWufie8cKlM" alt="Panadería La Espiga" class="w-full h-36 object-cover" data-stitch-original-src="329881aff0616882===../../images/food_pan_acambaro.jpg">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm shadow-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">0% comisión</span>
+            </span>
+          </div>
+          <div class="p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Panadería La Espiga</h3>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-on-surface tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                4.8
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pan Grande de Acámbaro, conchas y bolillos recién horneados</p>
+            <div class="flex items-center gap-3 pt-1 font-label text-label-sm text-on-surface-variant tabular-nums">
+              <span class="inline-flex items-center gap-1 text-primary font-semibold">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                15–25 min
+              </span>
+              <span>·</span>
+              <span>Envío Zona 1: $25 MXN</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Business 3 -->
+        <a href="../05-business-detail/BusinessDetail.html" data-business-card data-cat="antojitos" data-search="fonda dona lupita enchiladas comida corrida pozole" data-component-id="card-business-3" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/50 flex flex-col">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2w-shoJyFIQ95aHpg0gkZ5ENO73_RdY4FFWwS4bCwjLo2oK9Dv2py2R0vmmWiBs3gG6cyA17RjV1X3dtkJoSAiTN71fdxNn45krjbbyPlWm2XVhPl9Y4M5tMWrV8u4uYMRJcdTr_ljekXEwa6ty4FtyhCOlje828QLUKEUwCSBkKRZqsky7_NPMFJr23794Nh7d_y2saeehS6C8amk6c8xf7FNwz0AOeW3sCa3yZLbjJhYcHQluuOd-oq9A" alt="Fonda Doña Lupita" class="w-full h-36 object-cover" data-stitch-original-src="907be60b1741d9d0===../../images/food_pozole_fonda.jpg">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm shadow-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">0% comisión</span>
+            </span>
+          </div>
+          <div class="p-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fonda Doña Lupita</h3>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-on-surface tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                4.9
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Enchiladas, comida corrida casera y pozole</p>
+            <div class="flex items-center gap-2 pt-1 font-label text-label-sm text-on-surface-variant tabular-nums flex-wrap">
+              <span class="inline-flex items-center gap-1 text-secondary font-semibold">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">skillet</span>
+                25–35 min (cocina concurrida)
+              </span>
+              <span>·</span>
+              <span>Envío Zona 2: $30 MXN</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Empty / Mandado Fallback Card -->
+        <div id="homeEmptyFallback" class="hidden bg-surface-container-lowest rounded-xl p-5 border border-outline-variant text-center flex-col items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">two_wheeler</span>
+          </span>
+          <div>
+            <p class="font-title text-title-md text-on-surface">¿No encuentras ese local o tienda?</p>
+            <p class="font-body text-body-md text-on-surface-variant">Pídelo directo con un Mandado desde $25 MXN en Zona 1.</p>
+          </div>
+          <a href="../09-mandado/Mandado.html" class="min-h-[44px] px-5 py-2.5 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-md font-bold inline-flex items-center gap-1.5">
+            <span>Pedir un Mandado</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar (Customer Shell) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant px-2 py-2 flex items-center justify-around shadow-lg z-30">
+      <a href="../04-home/Home.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-primary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold">Inicio</span>
+      </a>
+      <a href="../09-mandado/Mandado.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">two_wheeler</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mandados</span>
+      </a>
+      <a href="../10-orders-history/OrdersHistory.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pedidos</span>
+      </a>
+      <a href="../11-rasca-y-gana/RascaYGana.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">redeem</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Premios</span>
+      </a>
+      <a href="../13-profile/Profile.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('homeSearchInput');
+      const catButtons = document.querySelectorAll('.home-cat-chip');
+      const businessCards = document.querySelectorAll('[data-business-card]');
+      const emptyFallback = document.getElementById('homeEmptyFallback');
+      let activeCat = 'all';
+
+      function applyFilters() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        businessCards.forEach(function (card) {
+          const cat = card.getAttribute('data-cat') || '';
+          const text = card.getAttribute('data-search') || '';
+          const matchCat = activeCat === 'all' || cat === activeCat;
+          const matchSearch = !q || text.includes(q);
+          const show = matchCat && matchSearch;
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyFallback) {
+          emptyFallback.classList.toggle('hidden', visibleCount > 0);
+          emptyFallback.classList.toggle('flex', visibleCount === 0);
+        }
+      }
+
+      catButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.getAttribute('data-category') || 'all';
+          catButtons.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'home-cat-chip shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md font-bold'
+              : 'home-cat-chip shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md';
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>

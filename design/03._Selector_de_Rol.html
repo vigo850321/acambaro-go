@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acámbaro Go — Elige tu perfil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="81f99f9a6169854d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF3E8',
+        'on-primary-container': '#14532D',
+        'brand-orange': '#F97316',
+        'on-brand-orange': '#1E1B14',
+        'secondary': '#C2410C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE6',
+        'on-secondary-container': '#783200',
+        'tertiary': '#1B8A4B',
+        'on-tertiary': '#0A0A0A',
+        'surface': '#FFF8EC',
+        'surface-dim': '#F7F0E4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFFDF8',
+        'surface-container': '#F7F0E4',
+        'surface-container-high': '#EFE6D5',
+        'on-surface': '#00210D',
+        'on-surface-variant': '#404941',
+        'outline': '#717970',
+        'outline-variant': '#DCE5DA',
+        'success': '#14532D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col justify-between gap-6 px-page-margin py-8">
+    <header class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBlf36KtrlJE7ZhGUcuIFE11RMp1nRFHVm1a7iNYN5RBCxgnvdJ6hchLiDe0XTJOl-1Eg5yR_qF0YIHQ6liDgTitsl-LyLSv2bMWjdNtZgiecGOd2YuOW18u9MGBY3qKEyhrZ_EZjD-ni4ADrJ-TXIZ57T6Cw4__6MrcwARTTwUNuZ8_OuoyG-gNHO8A71J_qHL9ZOITdc_wBAIeMk3qJKBvyXNM_glQtUBviiKAis3ubLQF-QmX2dV_Q" alt="Acámbaro Go" class="w-11 h-11 rounded-full object-cover bg-surface-container-lowest shadow-sm" data-stitch-original-src="09ee2ee0c4d3ac63===../../uploads/gemini_generated_image_4433ffad9ef68a3d-eba274.jpg">
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Hola, Mariana</p>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">¿Cómo entras hoy?</h1>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Acámbaro</span>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        Puedes cambiar de perfil en cualquier momento desde tu cuenta.
+      </p>
+    </header>
+
+    <main class="flex flex-col gap-4">
+      <!-- Role 1: Cliente -->
+      <a href="../04-home/Home.html" data-component-id="card-role-cliente" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-xl p-5 shadow-md border-2 border-primary flex items-center gap-4 hover:bg-primary-container/30 transition-colors duration-state-change">
+        <div class="w-14 h-14 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">shopping_bag</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Cliente</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Principal</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-0.5">
+            Pide comida al mismo precio que en el local o encarga mandados.
+          </p>
+        </div>
+        <span class="material-symbols-outlined text-primary" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <!-- Role 2: Local -->
+      <a href="../14-business-dashboard/BusinessDashboard.html" data-component-id="card-role-local" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant flex items-center gap-4 hover:border-primary transition-colors duration-state-change">
+        <div class="w-14 h-14 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">storefront</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Local / Negocio</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">0% comisión</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-0.5">
+            Recibe pedidos, administra tu menú y cobra el 100% de tus ventas.
+          </p>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <!-- Role 3: Repartidor -->
+      <a href="../17-rider-home/RiderHome.html" data-component-id="card-role-repartidor" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-outline-variant flex items-center gap-4 hover:border-primary transition-colors duration-state-change">
+        <div class="w-14 h-14 rounded-lg bg-brand-orange text-on-brand-orange flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">two_wheeler</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Repartidor</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-0.5">
+            Conéctate, acepta envíos por zona ($18–$32 MXN) y revisa tu billetera.
+          </p>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+    </main>
+
+    <footer class="bg-surface-container-low rounded-lg p-4 border border-outline-variant/60 flex items-center justify-between gap-3">
+      <div>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">¿Necesitas ayuda?</p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lun–Dom 9:00–21:00</p>
+      </div>
+      <button type="button" class="min-h-[44px] px-4 py-2 rounded-full bg-primary-container text-on-primary-container inline-flex items-center gap-1.5 font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+        <span data-design-text-token="label-md">WhatsApp</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

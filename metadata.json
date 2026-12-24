@@ -1,0 +1,6 @@
+{
+  "name": "Acámbaro Go",
+  "description": "Plataforma local de comida, mandados, moto-taxi y premios en Acámbaro, Guanajuato con 0% de comisión a locales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

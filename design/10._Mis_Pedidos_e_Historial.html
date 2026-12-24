@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acámbaro Go — Mis Pedidos e Historial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="81f99f9a6169854d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF3E8',
+        'on-primary-container': '#14532D',
+        'brand-orange': '#F97316',
+        'on-brand-orange': '#1E1B14',
+        'secondary': '#C2410C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE6',
+        'on-secondary-container': '#783200',
+        'tertiary': '#1B8A4B',
+        'on-tertiary': '#0A0A0A',
+        'surface': '#FFF8EC',
+        'surface-dim': '#F7F0E4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFFDF8',
+        'surface-container': '#F7F0E4',
+        'surface-container-high': '#EFE6D5',
+        'on-surface': '#00210D',
+        'on-surface-variant': '#404941',
+        'outline': '#717970',
+        'outline-variant': '#DCE5DA',
+        'success': '#14532D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+    <header class="px-page-margin pt-5 pb-3 bg-surface-container-lowest border-b border-outline-variant/60">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Mis pedidos</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pedidos, mandados y viajes en Moto-taxi</p>
+    </header>
+
+    <main class="px-page-margin py-4 flex flex-col gap-5">
+      <!-- Service Filter Chips -->
+      <div id="serviceFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filtrar por servicio">
+        <button type="button" data-filter="all" aria-pressed="true" class="shrink-0 min-h-[36px] px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md font-bold">
+          Todos
+        </button>
+        <button type="button" data-filter="order" aria-pressed="false" class="shrink-0 min-h-[36px] px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md">
+          Pedidos
+        </button>
+        <button type="button" data-filter="mandado" aria-pressed="false" class="shrink-0 min-h-[36px] px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md">
+          Mandados
+        </button>
+        <button type="button" data-filter="mototaxi" aria-pressed="false" class="shrink-0 min-h-[36px] px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">sports_motorsports</span>
+          <span>Moto-taxi</span>
+        </button>
+      </div>
+
+      <!-- Active Order -->
+      <section data-service="order" class="history-item flex flex-col gap-2.5">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">En curso</h2>
+        <article class="bg-surface-container-lowest rounded-xl p-4 shadow-md border-2 border-brand-orange flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Taquería El Portal</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Pedido #AG-1042 · Hoy 19:40</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm font-bold">En camino</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            1x Orden de 5 Tacos al Pastor, 1x Gringa de Pastor · <strong class="text-on-surface tabular-nums">$170.00 MXN</strong>
+          </p>
+          <a href="../08-order-tracking/OrderTracking.html" class="w-full min-h-[44px] px-4 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+            <span>Ver seguimiento en vivo</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- Past Orders & Rides -->
+      <section class="flex flex-col gap-3">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Historial</h2>
+
+        <!-- Past Moto-taxi Ride -->
+        <article data-service="mototaxi" class="history-item bg-surface-container-lowest rounded-xl p-4 shadow-sm border-2 border-primary/30 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-sm font-bold">Moto-taxi</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Viaje #MT-2084</h3>
+              </div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Completado · Hoy 16:05 · $30.00 MXN</p>
+            </div>
+            <span class="inline-flex items-center gap-0.5 font-label text-label-md text-on-surface tabular-nums">
+              <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              5.0
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Calle Hidalgo #142 → Jardín Principal (Zona 1 Centro) · Carlos Mendoza
+          </p>
+          <a href="../21-mototaxi-booking/MototaxiBooking.html" class="w-full min-h-[44px] px-4 py-2 rounded-full bg-surface-container text-on-surface border border-outline-variant font-label text-label-md font-semibold inline-flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">two_wheeler</span>
+            <span>Volver a pedir Moto-taxi</span>
+          </a>
+        </article>
+
+        <!-- Past Mandado -->
+        <article data-service="mandado" class="history-item bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/50 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm font-bold">Mandado</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Farmacia San José</h3>
+              </div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Entregado · Ayer 11:20 · $35.00 MXN</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm font-bold">Evidencia ✓</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Recoger receta en Hidalgo #88 → Entregar en Col. Las Malvinas
+          </p>
+          <a href="../09-mandado/Mandado.html" class="w-full min-h-[44px] px-4 py-2 rounded-full bg-surface-container text-on-surface border border-outline-variant font-label text-label-md font-semibold inline-flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">two_wheeler</span>
+            <span>Pedir otro mandado</span>
+          </a>
+        </article>
+
+        <!-- Past Order 1 + Delivery Evidence + Rating Widget -->
+        <article data-service="order" class="history-item bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/50 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Panadería La Espiga</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Entregado · 20 dic · $115.00 MXN</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm font-bold">Evidencia ✓</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">2x Pan Grande de Acámbaro, 4x Conchas de vainilla</p>
+
+          <!-- Delivery Photo Evidence Strip -->
+          <div class="flex items-center gap-3 p-2.5 rounded-lg bg-primary-container/40 border border-primary/30">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7w8DhN_w7A-5CKSjylS_JBJoQbzjaYgHtuWwFMzMDdiC_NCZDgXfO1TKWaIagCU6lWdtAtogeLhH_ymIpu-zXNa1qiP4MtOctSb0tNvHMR-JzWX4dsMQ6STZrnXbNe52yfSja3aWJIkxg9RUFS_VfRrNevGCmerFRTHY7ZDbQGO9jd2pW6ZaaAhDsGtF2OC-igs2fxT76LsCuje8nCUPkgy_THgRfn6O9vrp6XQvZYXRMaTWufie8cKlM" alt="Foto de entrega de Panadería La Espiga" class="w-12 h-12 rounded-md object-cover border border-outline-variant shrink-0" data-stitch-original-src="329881aff0616882===../../images/food_pan_acambaro.jpg">
+            <div class="flex-1 min-w-0">
+              <p class="font-label text-label-sm text-primary font-bold">Foto de entrega verificada</p>
+              <p class="font-label text-label-sm text-on-surface-variant">Entregado en mano · 20 dic 14:22</p>
+            </div>
+          </div>
+
+          <!-- Rate with stars and review -->
+          <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant/50 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Califica tu pedido</span>
+              <div class="flex items-center gap-1 text-secondary" aria-label="5 de 5 estrellas">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+            </div>
+            <input id="reviewCommentInput" type="text" placeholder="Escribe un comentario corto (opcional)..." class="w-full min-h-[40px] px-3 py-1.5 rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-body text-body-md">
+          </div>
+
+          <div class="flex items-center gap-2">
+            <a href="../05-business-detail/BusinessDetail.html" class="flex-1 min-h-[44px] px-4 py-2 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-md font-bold inline-flex items-center justify-center">
+              Volver a pedir
+            </a>
+            <button id="sendReviewBtn" type="button" class="min-h-[44px] px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-md font-semibold">
+              Enviar reseña
+            </button>
+          </div>
+        </article>
+
+        <!-- Past Order 2 -->
+        <article data-service="order" class="history-item bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/50 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fonda Doña Lupita</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Entregado · 17 dic · $155.00 MXN</p>
+            </div>
+            <span class="inline-flex items-center gap-0.5 font-label text-label-md text-on-surface tabular-nums">
+              <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              5.0
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">1x Comida corrida del día, 1x Agua de jamaica</p>
+          <a href="../05-business-detail/BusinessDetail.html" class="w-full min-h-[44px] px-4 py-2 rounded-full bg-surface-container text-on-surface border border-outline-variant font-label text-label-md font-semibold inline-flex items-center justify-center">
+            Volver a pedir
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar (Customer Shell) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant px-2 py-2 flex items-center justify-around shadow-lg z-30">
+      <a href="../04-home/Home.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+      </a>
+      <a href="../09-mandado/Mandado.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">two_wheeler</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mandados</span>
+      </a>
+      <a href="../10-orders-history/OrdersHistory.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-primary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold">Pedidos</span>
+      </a>
+      <a href="../11-rasca-y-gana/RascaYGana.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">redeem</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Premios</span>
+      </a>
+      <a href="../13-profile/Profile.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const filterButtons = document.querySelectorAll('#serviceFilterBar button');
+      const items = document.querySelectorAll('.history-item');
+      const sendReviewBtn = document.getElementById('sendReviewBtn');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'shrink-0 min-h-[36px] px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md font-bold inline-flex items-center gap-1.5'
+              : 'shrink-0 min-h-[36px] px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md inline-flex items-center gap-1.5';
+          });
+
+          items.forEach(function (item) {
+            const type = item.getAttribute('data-service');
+            const show = filter === 'all' || type === filter;
+            item.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      if (sendReviewBtn) {
+        sendReviewBtn.addEventListener('click', function () {
+          sendReviewBtn.textContent = 'Reseña enviada ✓';
+          sendReviewBtn.className = 'min-h-[44px] px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md font-bold';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

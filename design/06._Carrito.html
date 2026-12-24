@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acámbaro Go — Tu Carrito</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="81f99f9a6169854d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF3E8',
+        'on-primary-container': '#14532D',
+        'brand-orange': '#F97316',
+        'on-brand-orange': '#1E1B14',
+        'secondary': '#C2410C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE6',
+        'on-secondary-container': '#783200',
+        'tertiary': '#1B8A4B',
+        'on-tertiary': '#0A0A0A',
+        'surface': '#FFF8EC',
+        'surface-dim': '#F7F0E4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFFDF8',
+        'surface-container': '#F7F0E4',
+        'surface-container-high': '#EFE6D5',
+        'on-surface': '#00210D',
+        'on-surface-variant': '#404941',
+        'outline': '#717970',
+        'outline-variant': '#DCE5DA',
+        'success': '#14532D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col justify-between pb-28">
+    <header class="px-page-margin pt-4 pb-3 flex items-center gap-3 bg-surface-container-lowest border-b border-outline-variant/60">
+      <a href="../05-business-detail/BusinessDetail.html" aria-label="Regresar al local" class="w-11 h-11 rounded-full bg-surface text-on-surface border border-outline-variant flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex-1 min-w-0">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tu carrito</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pedido de un solo local a la vez</p>
+      </div>
+    </header>
+
+    <main class="px-page-margin py-4 flex flex-col gap-4 flex-1">
+      <!-- Business Header -->
+      <section class="bg-surface-container-lowest rounded-lg p-4 shadow-sm border border-outline-variant/50 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0dZ5ZIPxkpXyYz0U-SD7LYOy_EFaMNWWbLvaq-Ds_c_7RmpbZC8bwlcpb2FLDk8d_6lMVntgZ9N245hmn2udOOs5Mn4ZqEAxXzmgzR6Ttxtpjd-zmRwNhXyuAT0_584S4EoLHlZc7Nn7sCSpoBriISYEBn-i-b4JMScf4bSPzgxzVsL758QgJMlX3YWtISAhha2X4iphnkbE-Oj0ggDFaY8hwVyDrr0bYavhwp3I3Su0hb3wJTGiBcL8A0w" alt="Taquería El Portal" class="w-12 h-12 rounded-md object-cover" data-stitch-original-src="3ea7e7f8d3e885f0===../../images/food_tacos_pastor.jpg">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Taquería El Portal</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Mismo precio que en el local · 0% comisión</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cart Items -->
+      <section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/50 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex-1 min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Orden de 5 Tacos al Pastor</h3>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Con piña y salsa roja · $85 c/u</p>
+          </div>
+          <div class="flex items-center gap-2 bg-surface-container rounded-full p-1">
+            <button type="button" aria-label="Quitar uno" class="w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span class="w-6 text-center font-label text-label-lg tabular-nums">1</span>
+            <button type="button" aria-label="Agregar uno" class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="h-px bg-outline-variant/50"></div>
+
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex-1 min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Gringa de Pastor</h3>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Queso Oaxaca · $55 c/u</p>
+          </div>
+          <div class="flex items-center gap-2 bg-surface-container rounded-full p-1">
+            <button type="button" aria-label="Quitar uno" class="w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+            </button>
+            <span class="w-6 text-center font-label text-label-lg tabular-nums">1</span>
+            <button type="button" aria-label="Agregar uno" class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimum Purchase Notice -->
+      <div class="rounded-lg p-3.5 bg-primary-container text-on-primary-container flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+        <p data-design-text-token="label-md" class="font-label text-label-md">
+          Cumples con el pedido mínimo del local ($80 MXN).
+        </p>
+      </div>
+
+      <!-- Transparent Price Breakdown -->
+      <section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/50 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Resumen de tu pedido</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm font-bold">Go Plus activo</span>
+        </div>
+        <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant tabular-nums">
+          <span>Subtotal productos</span>
+          <span class="text-on-surface font-semibold">$140.00 MXN</span>
+        </div>
+        <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant tabular-nums">
+          <span>Envío Zona 1 Centro (1 de 4 gratis)</span>
+          <span class="text-primary font-bold"><s class="text-on-surface-variant font-normal mr-1">$25.00</s>$0.00 MXN</span>
+        </div>
+        <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant tabular-nums">
+          <span>Cuota fija de servicio (Go Plus)</span>
+          <span class="text-primary font-bold"><s class="text-on-surface-variant font-normal mr-1">$5.00</s>$0.00 MXN</span>
+        </div>
+        <div class="h-px bg-outline-variant my-1"></div>
+        <div class="flex items-center justify-between font-headline text-headline-md text-on-surface tabular-nums">
+          <span>Total</span>
+          <span class="text-primary">$140.00 MXN</span>
+        </div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary font-semibold">
+          Ahorras $30.00 MXN con Acámbaro Go Plus · Todos los precios incluyen IVA.
+        </p>
+      </section>
+    </main>
+
+    <!-- Sticky Checkout CTA -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant px-page-margin py-3 shadow-lg z-30">
+      <a href="../07-checkout/Checkout.html" class="w-full min-h-[52px] px-6 py-3 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-lg font-bold flex items-center justify-between shadow-sm">
+        <span>Continuar al pago</span>
+        <span class="tabular-nums">$140.00 MXN</span>
+      </a>
+    </div>
+  </div>
+
+
+</body></html>

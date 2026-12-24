@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acámbaro Go — Acámbaro Go Plus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="81f99f9a6169854d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF3E8',
+        'on-primary-container': '#14532D',
+        'brand-orange': '#F97316',
+        'on-brand-orange': '#1E1B14',
+        'secondary': '#C2410C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE6',
+        'on-secondary-container': '#783200',
+        'tertiary': '#1B8A4B',
+        'on-tertiary': '#0A0A0A',
+        'surface': '#FFF8EC',
+        'surface-dim': '#F7F0E4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFFDF8',
+        'surface-container': '#F7F0E4',
+        'surface-container-high': '#EFE6D5',
+        'on-surface': '#00210D',
+        'on-surface-variant': '#404941',
+        'outline': '#717970',
+        'outline-variant': '#DCE5DA',
+        'success': '#14532D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-24">
+    <!-- Header -->
+    <header class="bg-primary text-on-primary px-page-margin pt-4 pb-5 rounded-b-xl shadow-sm flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../13-profile/Profile.html" aria-label="Regresar" class="w-11 h-11 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Acámbaro Go Plus</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Ahorra en cada pedido local</p>
+        </div>
+      </div>
+      <span class="shrink-0 px-3 py-1 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-sm font-bold">
+        ¡Ya disponible!
+      </span>
+    </header>
+
+    <main class="px-page-margin py-4 flex flex-col gap-4">
+      <!-- Plan Selector -->
+      <section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/60 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Elige tu plan</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">IVA incluido</span>
+        </div>
+
+        <div class="flex flex-col gap-2.5 tabular-nums">
+          <label data-plan-card="mensual" class="flex items-center justify-between gap-3 p-3.5 rounded-lg border-2 border-primary bg-primary-container cursor-pointer min-h-[60px]">
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="plan-plus" value="mensual" data-label="Plan Mensual" data-price="$99.00 MXN" checked class="w-5 h-5 text-primary focus:ring-primary">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container">Plan Mensual</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Renovación cada mes · Sin plazo forzoso</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-headline text-title-lg text-primary font-bold">$99</p>
+              <p class="font-label text-label-sm text-on-primary-container">/mes</p>
+            </div>
+          </label>
+
+          <label data-plan-card="anual" class="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer min-h-[60px]">
+            <div class="flex items-center gap-2.5">
+              <input type="radio" name="plan-plus" value="anual" data-label="Plan Anual" data-price="$990.00 MXN" class="w-5 h-5 text-primary focus:ring-primary">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Plan Anual</p>
+                  <span class="px-2 py-0.5 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-sm font-bold">2 meses gratis</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Equivale a $82.50 MXN al mes</p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-headline text-title-lg text-on-surface font-bold">$990</p>
+              <p class="font-label text-label-sm text-on-surface-variant">/año</p>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Benefits Included -->
+      <section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/60 flex flex-col gap-3">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Qué incluye tu membresía</h2>
+        <ul class="flex flex-col gap-2.5 font-body text-body-md text-on-surface">
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <span><strong>4 envíos gratis al mes en locales</strong> en Zona 1 y Zona 2 (Zona 3 paga diferencia; compra mínima $120 MXN; no acumulables; no aplica en Moto-taxi).</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <span><strong>$0 cuota de servicio</strong> en todos tus pedidos del mes.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <span><strong>Prioridad en hora pico</strong> para asignación de repartidor.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <span><strong>Cupones exclusivos Rasca y Gana</strong> cada semana.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <span><strong>Soporte prioritario por WhatsApp</strong> (Lun–Dom 9:00–21:00).</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Payment Method -->
+      <section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/60 flex flex-col gap-2.5">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Método de pago</h2>
+
+        <label class="flex items-center justify-between p-3 rounded-lg border-2 border-primary bg-surface-container-low min-h-[48px] cursor-pointer">
+          <span class="flex items-center gap-2.5 font-body text-body-md text-on-surface">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">account_balance</span>
+            <span>Transferencia SPEI</span>
+          </span>
+          <input type="radio" name="pago-plus" value="spei" checked class="w-5 h-5 text-primary focus:ring-primary">
+        </label>
+
+        <label class="flex items-center justify-between p-3 rounded-lg border border-outline-variant bg-surface-container-low min-h-[48px] cursor-pointer">
+          <span class="flex items-center gap-2.5 font-body text-body-md text-on-surface">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">payments</span>
+            <span>Efectivo en tu próximo pedido</span>
+          </span>
+          <input type="radio" name="pago-plus" value="efectivo" class="w-5 h-5 text-primary focus:ring-primary">
+        </label>
+
+        <div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant bg-surface-container min-h-[48px]">
+          <span class="flex items-center gap-2.5 font-body text-body-md text-on-surface-variant">
+            <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">credit_card</span>
+            <span>Tarjeta: próximamente</span>
+          </span>
+          <input type="radio" name="pago-plus" disabled aria-label="Tarjeta próximamente" class="w-5 h-5 text-outline border-outline-variant">
+        </div>
+      </section>
+
+      <!-- Summary & CTA -->
+      <section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/60 flex flex-col gap-2 tabular-nums">
+        <div class="flex justify-between font-body text-body-md text-on-surface-variant">
+          <span id="plus-plan-label">Acámbaro Go Plus (Plan Mensual)</span>
+          <span id="plus-plan-price">$99.00 MXN</span>
+        </div>
+        <div class="flex justify-between font-body text-body-md text-on-surface-variant">
+          <span>Cuota de activación</span><span>$0.00 MXN</span>
+        </div>
+        <div class="h-px bg-outline-variant my-1"></div>
+        <div class="flex justify-between font-headline text-headline-md text-on-surface">
+          <span>Total (IVA incluido)</span><span id="plus-total" class="text-primary">$99.00 MXN</span>
+        </div>
+      </section>
+
+      <a href="../24-go-plus-active/GoPlusActive.html" class="w-full min-h-[52px] px-6 py-3 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-lg font-bold shadow-md flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">workspace_premium</span>
+        <span id="plus-cta-label">Activar Acámbaro Go Plus · $99.00 MXN</span>
+      </a>
+    </main>
+
+    <!-- Bottom Tab Bar (Customer Shell) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant px-2 py-2 flex items-center justify-around shadow-lg z-30">
+      <a href="../04-home/Home.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+      </a>
+      <a href="../09-mandado/Mandado.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">two_wheeler</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mandados</span>
+      </a>
+      <a href="../10-orders-history/OrdersHistory.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pedidos</span>
+      </a>
+      <a href="../11-rasca-y-gana/RascaYGana.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">redeem</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Premios</span>
+      </a>
+      <a href="../13-profile/Profile.html" class="flex flex-col items-center gap-0.5 min-w-[64px] py-1 text-primary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold">Perfil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const planInputs = document.querySelectorAll('input[name="plan-plus"]');
+      const planLabel = document.getElementById('plus-plan-label');
+      const planPrice = document.getElementById('plus-plan-price');
+      const totalEl = document.getElementById('plus-total');
+      const ctaLabel = document.getElementById('plus-cta-label');
+
+      function updatePlan() {
+        planInputs.forEach((input) => {
+          const card = input.closest('[data-plan-card]');
+          if (!card) return;
+          if (input.checked) {
+            card.className = 'flex items-center justify-between gap-3 p-3.5 rounded-lg border-2 border-primary bg-primary-container cursor-pointer min-h-[60px]';
+            planLabel.textContent = 'Acámbaro Go Plus (' + input.dataset.label + ')';
+            planPrice.textContent = input.dataset.price;
+            totalEl.textContent = input.dataset.price;
+            ctaLabel.textContent = 'Activar Acámbaro Go Plus · ' + input.dataset.price;
+          } else {
+            card.className = 'flex items-center justify-between gap-3 p-3.5 rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer min-h-[60px]';
+          }
+        });
+      }
+
+      planInputs.forEach((input) => input.addEventListener('change', updatePlan));
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acámbaro Go — Viaje en Moto-taxi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="81f99f9a6169854d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#14532D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EAF3E8',
+        'on-primary-container': '#14532D',
+        'brand-orange': '#F97316',
+        'on-brand-orange': '#1E1B14',
+        'secondary': '#C2410C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE6',
+        'on-secondary-container': '#783200',
+        'tertiary': '#1B8A4B',
+        'on-tertiary': '#0A0A0A',
+        'surface': '#FFF8EC',
+        'surface-dim': '#F7F0E4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFFDF8',
+        'surface-container': '#F7F0E4',
+        'surface-container-high': '#EFE6D5',
+        'on-surface': '#00210D',
+        'on-surface-variant': '#404941',
+        'outline': '#717970',
+        'outline-variant': '#DCE5DA',
+        'success': '#14532D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col pb-10">
+    <!-- Header -->
+    <header class="bg-primary text-on-primary px-page-margin pt-4 pb-5 rounded-b-xl shadow-sm flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../04-home/Home.html" aria-label="Regresar" class="w-11 h-11 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Viaje en Moto-taxi</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container tabular-nums">Folio #MT-2084 · Zona 1 Centro</p>
+        </div>
+      </div>
+      <span class="shrink-0 px-3 py-1 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-sm font-bold tabular-nums">
+        Llega en 3 min
+      </span>
+    </header>
+
+    <main class="px-page-margin py-4 flex flex-col gap-4">
+      <!-- Live Map -->
+      <section class="relative rounded-xl overflow-hidden border border-outline-variant shadow-sm h-48 bg-surface-container">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZs5dPhrVowcNwKZJ0AVsP7ZFbcZKVeSYtQqRqAZS0PuQcl-5hlYcncKTtf_8fCJgwliMmWvWxWhSy5zL--GX2Ds5XXCDs25UDF7UXw-p0dGTVC8eKy9a-VwhX3dOIbdd2mEU_u94--vtlMlRx20Q99gNfkuLM4AoYDumM0-cQJkwvPQ2PESVVMuIqSLXWAhnIdHUMOm8twug7O1GfVACSawYjLBTXBTLrRJJjAepHt1IRQMOxtIaSOMc3Gn0" alt="Ubicación en tiempo real del moto-taxi en Acámbaro" class="w-full h-full object-cover" data-stitch-original-src="ef831415a880db2f===../../images/map_acambaro_centro.jpg">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-brand-orange text-on-brand-orange border-2 border-surface-container-lowest shadow-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">two_wheeler</span>
+        </div>
+        <div class="absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-lg bg-surface-container-lowest/95 shadow-md flex items-center justify-between gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface font-bold">Calle Hidalgo #142 → Jardín Principal</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary font-bold tabular-nums">1.4 km</span>
+        </div>
+      </section>
+
+      <!-- Security PIN Card -->
+      <section class="bg-primary-container rounded-xl p-4 flex items-center justify-between gap-3 border border-primary/20">
+        <div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container font-bold">PIN de seguridad para abordar</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Díselo a tu conductor · Casco extra incluido</p>
+        </div>
+        <div class="px-4 py-2 rounded-lg bg-primary text-on-primary font-headline text-headline-lg tracking-widest tabular-nums shadow-sm">
+          4829
+        </div>
+      </section>
+
+      <!-- Status Timeline -->
+      <section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/60 flex flex-col gap-3">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Estado del viaje</h2>
+
+        <ol class="flex flex-col gap-3">
+          <li class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            </span>
+            <div class="flex-1">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Conductor asignado</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Carlos aceptó tu solicitud</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">14:12</span>
+          </li>
+
+          <li class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-brand-orange text-on-brand-orange flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">two_wheeler</span>
+            </span>
+            <div class="flex-1">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-primary font-bold">Llegando por ti</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">A 2 cuadras de Calle Hidalgo #142</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary font-bold tabular-nums">3 min</span>
+          </li>
+
+          <li class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+            </span>
+            <div class="flex-1">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">En viaje hacia destino</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Jardín Principal, Centro</p>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flag</span>
+            </span>
+            <div class="flex-1">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Llegaste a tu destino</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pago en efectivo al finalizar</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Driver Card -->
+      <section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/60 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhAiVji0xWobRNsNL7VA1OdNuTnsGW9iY-na-XFkHWnpaiQsJyjXvmtyda7hr6kM6ZvnfRP5tMSTv0mgfkssGWwt-pyEbZtJuwH2jvrvvlPqhDsSiEnLQRZlV_7zeD_rvGTJSYEIeo-YNHvbbIqFQPjGK7hq33XvTMC5q1FP_rzfsdBWG8Gp96LzYa6jfptAp-7L6f1TkPYPMUK930Kt8PbAWC0gh1Fvs6XiOCfyo8nGP59MERALAZ_H80IgGG" alt="Carlos Mendoza, conductor de moto-taxi" class="w-14 h-14 rounded-full object-cover border-2 border-primary shrink-0" data-stitch-original-src="0757bd7aad3f7ccd===../../images/avatar_rider_carlos.jpg">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Carlos Mendoza</h2>
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm font-bold tabular-nums">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                4.9
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">Moto Italika FT150 · Placas <strong class="text-on-surface">GUA-482-M</strong></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" class="min-h-[48px] px-4 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md font-bold inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span>WhatsApp</span>
+          </button>
+          <button type="button" class="min-h-[48px] px-4 py-2.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md font-bold inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span>Llamar</span>
+          </button>
+        </div>
+
+        <button type="button" class="w-full min-h-[44px] px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-md font-bold inline-flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+          <span>Compartir viaje por WhatsApp</span>
+        </button>
+      </section>
+
+      <!-- Fare & Support Footer -->
+      <section class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-outline-variant/60 flex flex-col gap-2 tabular-nums">
+        <div class="flex justify-between font-title text-title-md text-on-surface">
+          <span>Total a pagar (Efectivo)</span>
+          <span class="text-primary font-bold">$30.00 MXN</span>
+        </div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+          Viaje Zona 1 ($25) + Cuota fija de servicio ($5) · IVA incluido
+        </p>
+        <div class="h-px bg-outline-variant my-1"></div>
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Soporte Lun–Dom 9:00–21:00</span>
+          <button type="button" class="inline-flex items-center gap-1 text-primary font-label text-label-md font-bold min-h-[36px]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            <span>Ayuda WhatsApp</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

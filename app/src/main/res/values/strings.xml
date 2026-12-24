@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Acámbaro Go</string>
+    <string name="brand_location">Acámbaro, Guanajuato</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_mandados">Mandados</string>
+    <string name="nav_orders">Pedidos</string>
+    <string name="nav_rewards">Premios</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="support_hours">Soporte Lun–Dom 9:00–21:00</string>
+</resources>
