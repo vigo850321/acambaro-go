@@ -3,14 +3,26 @@ package com.example.ui.navigation
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.BuildConfig
+import com.example.notifications.AcambaroFirebaseMessagingService
+import com.example.util.LegalConfig
 import com.example.model.UserRole
 import com.example.ui.components.BusinessTab
 import com.example.ui.components.CustomerTab
@@ -74,6 +86,56 @@ fun AcambaroNavHost(
 ) {
     val navController = rememberNavController()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            AcambaroFirebaseMessagingService.fetchAndSyncToken(context, coroutineScope)
+        }
+    }
+
+    LaunchedEffect(uiState.isAuthenticated) {
+        if (uiState.isAuthenticated) {
+            AcambaroFirebaseMessagingService.fetchAndSyncToken(context, coroutineScope)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+    }
+
+    LaunchedEffect(uiState.businessPanel.soundAlertsEnabled) {
+        AcambaroFirebaseMessagingService.saveSoundEnabled(context, uiState.businessPanel.soundAlertsEnabled)
+    }
+
+    LaunchedEffect(uiState.riderPanel.isOnline) {
+        if (uiState.riderPanel.isOnline) {
+            viewModel.startRiderGpsTracking(context, uiState.riderPanel.activeDeliveryOrderNumber)
+        } else {
+            viewModel.stopRiderGpsTracking()
+        }
+    }
+
+    DisposableEffect(lifecycleOwner, viewModel) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> viewModel.resumeRealtimeSubscriptions()
+                Lifecycle.Event.ON_STOP -> {
+                    viewModel.pauseRealtimeSubscriptions()
+                    viewModel.stopRiderGpsTracking()
+                    viewModel.stopObservingRiderLocation()
+                }
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
 
     val routeAfterAuth: (UserRole) -> Unit = { role ->
         val destination = if (BuildConfig.DEBUG && !uiState.isBackendConfigured) {
@@ -153,6 +215,9 @@ fun AcambaroNavHost(
                 onGoogleIdToken = { idToken, nonce ->
                     viewModel.signInWithGoogleIdToken(idToken, nonce, routeAfterAuth)
                 },
+                onEmailSignIn = { email, password ->
+                    viewModel.signInWithEmail(email, password, routeAfterAuth)
+                },
                 onSendOtp = viewModel::sendPhoneOtp,
                 onVerifyOtp = { otp -> viewModel.verifyPhoneOtp(otp, routeAfterAuth) },
                 onContinueToRoles = {
@@ -227,7 +292,13 @@ fun AcambaroNavHost(
                 onSelectPayment = viewModel::selectPayment,
                 onOrderNotesChange = viewModel::updateOrderNotes,
                 onConfirmOrder = {
+                    val paidByCard = uiState.selectedPayment == com.example.model.PaymentMethod.TARJETA
                     if (viewModel.confirmFoodOrder()) {
+                        if (paidByCard) {
+                            viewModel.startCardPayment("ORDER", uiState.activeTracking.orderNumber) { checkoutUrl ->
+                                LegalConfig.openSafeHttpsUrl(context, checkoutUrl)
+                            }
+                        }
                         navController.navigate(AppRoutes.ORDER_TRACKING) {
                             popUpTo(AppRoutes.HOME)
                         }
@@ -237,6 +308,10 @@ fun AcambaroNavHost(
         }
 
         composable(AppRoutes.ORDER_TRACKING) {
+            DisposableEffect(uiState.activeTracking.orderNumber) {
+                viewModel.startObservingRiderLocation(uiState.activeTracking.orderNumber)
+                onDispose { viewModel.stopObservingRiderLocation() }
+            }
             OrderTrackingScreen(
                 tracking = uiState.activeTracking,
                 onBack = { navigateToTab(CustomerTab.ORDERS) },
@@ -245,7 +320,9 @@ fun AcambaroNavHost(
                 onSelectTip = viewModel::selectTrackingTip,
                 onSubmitRating = viewModel::submitTrackingRating,
                 onReorder = { navController.navigate(AppRoutes.BUSINESS_DETAIL) },
-                onOpenSupport = { navigateToTab(CustomerTab.PROFILE) }
+                onOpenSupport = { navigateToTab(CustomerTab.PROFILE) },
+                liveRiderLat = uiState.liveRiderLat,
+                liveRiderLng = uiState.liveRiderLng
             )
         }
 
@@ -306,6 +383,13 @@ fun AcambaroNavHost(
                 },
                 onOpenAvailableServices = { navController.navigate(AppRoutes.AVAILABLE_SERVICES) },
                 onOpenSystemStates = { navController.navigate(AppRoutes.SYSTEM_STATES) },
+                onDeleteAccount = {
+                    viewModel.deleteAccount {
+                        navController.navigate(AppRoutes.LOGIN) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
+                },
                 onNavigateTab = navigateToTab
             )
         }
@@ -322,14 +406,21 @@ fun AcambaroNavHost(
                     viewModel.requestMototaxiRide()
                     navController.navigate(AppRoutes.MOTOTAXI_RIDE)
                 },
+                onPickupGeoCaptured = viewModel::setPickupGeoPoint,
                 onNavigateTab = navigateToTab
             )
         }
 
         composable(AppRoutes.MOTOTAXI_RIDE) {
+            DisposableEffect(uiState.activeRide.folio) {
+                viewModel.startObservingRiderLocation(uiState.activeRide.folio)
+                onDispose { viewModel.stopObservingRiderLocation() }
+            }
             MototaxiRideScreen(
                 ride = uiState.activeRide,
-                onBack = { navController.popBackStack() }
+                onBack = { navController.popBackStack() },
+                liveRiderLat = uiState.liveRiderLat,
+                liveRiderLng = uiState.liveRiderLng
             )
         }
 
@@ -342,6 +433,13 @@ fun AcambaroNavHost(
                         popUpTo(AppRoutes.PROFILE)
                     }
                 },
+                onPayWithCard = { plan ->
+                    val targetType = if (plan == com.example.model.GoPlusPlan.ANUAL) "GO_PLUS_ANUAL" else "GO_PLUS_MENSUAL"
+                    viewModel.startCardPayment(targetType, plan.name) { checkoutUrl ->
+                        LegalConfig.openSafeHttpsUrl(context, checkoutUrl)
+                    }
+                },
+                isProcessingPayment = uiState.isProcessingPayment,
                 onNavigateTab = navigateToTab
             )
         }
@@ -396,6 +494,12 @@ fun AcambaroNavHost(
         composable(AppRoutes.BUSINESS_BALANCE) {
             BusinessBalanceScreen(
                 state = uiState.businessPanel,
+                onBuyBoostPackage = { pkgId ->
+                    viewModel.startCardPayment("BOOST_PACKAGE", pkgId) { checkoutUrl ->
+                        LegalConfig.openSafeHttpsUrl(context, checkoutUrl)
+                    }
+                },
+                isProcessingPayment = uiState.isProcessingPayment,
                 onNavigateTab = navigateToBusinessTab
             )
         }

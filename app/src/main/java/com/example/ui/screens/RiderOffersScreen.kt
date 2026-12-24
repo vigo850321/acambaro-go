@@ -55,6 +55,11 @@ import com.example.ui.theme.PrimaryGreen
 import com.example.ui.theme.SecondaryContainer
 import com.example.ui.theme.SurfaceContainerHigh
 import com.example.ui.theme.SurfaceContainerLowest
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import com.example.location.LocationTracker
 import com.example.ui.theme.SurfaceCream
 
 @Composable
@@ -185,9 +190,26 @@ fun RiderOffersScreen(
                                 )
                             }
                             Spacer(modifier = Modifier.width(8.dp))
+                            val context = LocalContext.current
+                            val locationLauncher = rememberLauncherForActivityResult(
+                                contract = ActivityResultContracts.RequestMultiplePermissions()
+                            ) { _ ->
+                                onToggleOnline(true)
+                            }
                             Switch(
                                 checked = state.isOnline,
-                                onCheckedChange = onToggleOnline,
+                                onCheckedChange = { enable ->
+                                    if (enable && !LocationTracker.hasLocationPermission(context)) {
+                                        locationLauncher.launch(
+                                            arrayOf(
+                                                Manifest.permission.ACCESS_FINE_LOCATION,
+                                                Manifest.permission.ACCESS_COARSE_LOCATION
+                                            )
+                                        )
+                                    } else {
+                                        onToggleOnline(enable)
+                                    }
+                                },
                                 colors = SwitchDefaults.colors(checkedTrackColor = PrimaryGreen),
                                 modifier = Modifier.testTag("rider_online_switch")
                             )

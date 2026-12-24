@@ -24,9 +24,14 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Chat
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Pin
 import androidx.compose.material.icons.filled.SupportAgent
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -51,6 +56,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -71,6 +78,7 @@ import com.example.ui.theme.PrimaryGreen
 import com.example.ui.theme.SurfaceContainerLow
 import com.example.ui.theme.SurfaceContainerLowest
 import com.example.ui.theme.SurfaceCream
+import com.example.util.LegalConfig
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.launch
@@ -88,6 +96,7 @@ fun LoginScreen(
     sessionExpired: Boolean = false,
     onPhoneChange: (String) -> Unit,
     onGoogleIdToken: (idToken: String, rawNonce: String?) -> Unit = { _, _ -> },
+    onEmailSignIn: (email: String, password: String) -> Unit = { _, _ -> },
     onSendOtp: (String) -> Unit = {},
     onVerifyOtp: (String) -> Unit = {},
     onContinueToRoles: () -> Unit
@@ -95,6 +104,10 @@ fun LoginScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var otpCode by remember { mutableStateOf("") }
+    var useEmailMode by remember { mutableStateOf(false) }
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var showPassword by remember { mutableStateOf(false) }
     var localError by remember { mutableStateOf<String?>(null) }
     var legalDialogTitle by remember { mutableStateOf<String?>(null) }
 
@@ -108,6 +121,8 @@ fun LoginScreen(
             } else {
                 localError = "Configura SUPABASE_URL, SUPABASE_ANON_KEY y GOOGLE_WEB_CLIENT_ID en Secrets."
             }
+        } else if (!SupabaseConfig.googleWebClientId.endsWith(".apps.googleusercontent.com")) {
+            localError = "GOOGLE_WEB_CLIENT_ID debe terminar en .apps.googleusercontent.com (usa el Client ID Web completo, no el número)."
         } else {
             scope.launch {
                 runCatching {
@@ -292,64 +307,97 @@ fun LoginScreen(
                 ) {
                     HorizontalDivider(modifier = Modifier.weight(1f), color = OutlineVariantSage)
                     Text(
-                        text = "o entra con tu número",
+                        text = if (useEmailMode) "o entra con tu correo" else "o entra con tu número",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     HorizontalDivider(modifier = Modifier.weight(1f), color = OutlineVariantSage)
                 }
 
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = "Teléfono o WhatsApp (10 dígitos)",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    OutlinedTextField(
-                        value = phone,
-                        onValueChange = {
-                            localError = null
-                            onPhoneChange(it)
-                        },
-                        placeholder = { Text("Ej. 417 104 8290") },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Filled.Chat,
-                                contentDescription = null,
-                                tint = PrimaryGreen
-                            )
-                        },
-                        singleLine = true,
-                        enabled = !isAuthenticating,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = SurfaceContainerLow,
-                            unfocusedContainerColor = SurfaceContainerLow,
-                            focusedBorderColor = PrimaryGreen,
-                            unfocusedBorderColor = OutlineVariantSage
-                        ),
+                // Method selector pill (Phone/OTP vs Email/Password)
+                Surface(
+                    shape = RoundedCornerShape(999.dp),
+                    color = SurfaceContainerLow,
+                    border = BorderStroke(1.dp, OutlineVariantSage.copy(alpha = 0.7f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .testTag("phone_input")
-                    )
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Surface(
+                            onClick = {
+                                useEmailMode = false
+                                localError = null
+                            },
+                            shape = RoundedCornerShape(999.dp),
+                            color = if (!useEmailMode) SurfaceContainerLowest else SurfaceContainerLow,
+                            shadowElevation = if (!useEmailMode) 1.dp else 0.dp,
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("login_mode_phone_button")
+                        ) {
+                            Text(
+                                text = "Teléfono / OTP",
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontWeight = if (!useEmailMode) FontWeight.SemiBold else FontWeight.Normal
+                                ),
+                                color = if (!useEmailMode) PrimaryGreen else MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(vertical = 10.dp)
+                            )
+                        }
+                        Surface(
+                            onClick = {
+                                useEmailMode = true
+                                localError = null
+                            },
+                            shape = RoundedCornerShape(999.dp),
+                            color = if (useEmailMode) SurfaceContainerLowest else SurfaceContainerLow,
+                            shadowElevation = if (useEmailMode) 1.dp else 0.dp,
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("login_mode_email_button")
+                        ) {
+                            Text(
+                                text = "Correo",
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontWeight = if (useEmailMode) FontWeight.SemiBold else FontWeight.Normal
+                                ),
+                                color = if (useEmailMode) PrimaryGreen else MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(vertical = 10.dp)
+                            )
+                        }
+                    }
+                }
 
-                    if (otpSent) {
+                if (useEmailMode) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            text = "Correo electrónico",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
                         OutlinedTextField(
-                            value = otpCode,
-                            onValueChange = { otpCode = it.filter { ch -> ch.isDigit() }.take(6) },
-                            label = { Text("Código OTP (6 dígitos)") },
-                            placeholder = { Text("123456") },
+                            value = email,
+                            onValueChange = {
+                                localError = null
+                                email = it
+                            },
+                            placeholder = { Text("correo@ejemplo.com") },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Filled.Pin,
+                                    imageVector = Icons.Filled.Email,
                                     contentDescription = null,
                                     tint = PrimaryGreen
                                 )
                             },
                             singleLine = true,
                             enabled = !isAuthenticating,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                             shape = RoundedCornerShape(16.dp),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedContainerColor = SurfaceContainerLow,
@@ -359,39 +407,180 @@ fun LoginScreen(
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("otp_code_input")
+                                .testTag("email_input")
+                        )
+
+                        Text(
+                            text = "Contraseña",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        OutlinedTextField(
+                            value = password,
+                            onValueChange = {
+                                localError = null
+                                password = it
+                            },
+                            placeholder = { Text("Tu contraseña") },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Filled.Lock,
+                                    contentDescription = null,
+                                    tint = PrimaryGreen
+                                )
+                            },
+                            trailingIcon = {
+                                IconButton(onClick = { showPassword = !showPassword }) {
+                                    Icon(
+                                        imageVector = if (showPassword) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                                        contentDescription = if (showPassword) "Ocultar contraseña" else "Mostrar contraseña",
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            },
+                            singleLine = true,
+                            enabled = !isAuthenticating,
+                            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = SurfaceContainerLow,
+                                unfocusedContainerColor = SurfaceContainerLow,
+                                focusedBorderColor = PrimaryGreen,
+                                unfocusedBorderColor = OutlineVariantSage
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("password_input")
                         )
                     }
 
-                    Text(
-                        text = if (otpSent) {
-                            "Te enviamos un código SMS a +52 $phone. Ingrésalo para continuar."
-                        } else {
-                            "Te enviaremos un código de verificación por SMS/WhatsApp"
-                        },
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (otpSent) PrimaryGreen else MaterialTheme.colorScheme.onSurfaceVariant
+                    PrimaryOrangeButton(
+                        text = if (isAuthenticating) "Ingresando…" else "Iniciar sesión con correo",
+                        testTag = "email_login_button",
+                        onClick = {
+                            localError = null
+                            if (!isBackendConfigured) {
+                                if (BuildConfig.DEBUG) {
+                                    onContinueToRoles()
+                                } else {
+                                    localError = "Configura Supabase en Secrets para iniciar sesión con correo."
+                                }
+                            } else {
+                                onEmailSignIn(email, password)
+                            }
+                        }
+                    )
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = "Teléfono o WhatsApp (10 dígitos)",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        OutlinedTextField(
+                            value = phone,
+                            onValueChange = {
+                                localError = null
+                                onPhoneChange(it)
+                            },
+                            placeholder = { Text("Ej. 417 104 8290") },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Filled.Chat,
+                                    contentDescription = null,
+                                    tint = PrimaryGreen
+                                )
+                            },
+                            singleLine = true,
+                            enabled = !isAuthenticating,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = SurfaceContainerLow,
+                                unfocusedContainerColor = SurfaceContainerLow,
+                                focusedBorderColor = PrimaryGreen,
+                                unfocusedBorderColor = OutlineVariantSage
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("phone_input")
+                        )
+
+                        if (otpSent) {
+                            OutlinedTextField(
+                                value = otpCode,
+                                onValueChange = { otpCode = it.filter { ch -> ch.isDigit() }.take(6) },
+                                label = { Text("Código OTP (6 dígitos)") },
+                                placeholder = { Text("123456") },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Filled.Pin,
+                                        contentDescription = null,
+                                        tint = PrimaryGreen
+                                    )
+                                },
+                                singleLine = true,
+                                enabled = !isAuthenticating,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                shape = RoundedCornerShape(16.dp),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedContainerColor = SurfaceContainerLow,
+                                    unfocusedContainerColor = SurfaceContainerLow,
+                                    focusedBorderColor = PrimaryGreen,
+                                    unfocusedBorderColor = OutlineVariantSage
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("otp_code_input")
+                            )
+                        }
+
+                        Text(
+                            text = if (otpSent) {
+                                "Te enviamos un código SMS a +52 $phone. Ingrésalo para continuar."
+                            } else {
+                                "Te enviaremos un código de verificación por SMS/WhatsApp"
+                            },
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (otpSent) PrimaryGreen else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    PrimaryOrangeButton(
+                        text = if (otpSent) "Verificar código y entrar" else "Enviar código de acceso",
+                        testTag = "whatsapp_login_button",
+                        onClick = {
+                            localError = null
+                            if (!isBackendConfigured) {
+                                if (BuildConfig.DEBUG) {
+                                    onContinueToRoles()
+                                } else {
+                                    localError = "Configura Supabase en Secrets para iniciar sesión con teléfono."
+                                }
+                            } else if (!otpSent) {
+                                onSendOtp(phone)
+                            } else {
+                                onVerifyOtp(otpCode)
+                            }
+                        }
                     )
                 }
 
-                PrimaryOrangeButton(
-                    text = if (otpSent) "Verificar código y entrar" else "Enviar código de acceso",
-                    testTag = "whatsapp_login_button",
-                    onClick = {
-                        localError = null
-                        if (!isBackendConfigured) {
-                            if (BuildConfig.DEBUG) {
-                                onContinueToRoles()
-                            } else {
-                                localError = "Configura Supabase en Secrets para iniciar sesión con teléfono."
-                            }
-                        } else if (!otpSent) {
-                            onSendOtp(phone)
-                        } else {
-                            onVerifyOtp(otpCode)
-                        }
+                if (BuildConfig.DEBUG) {
+                    TextButton(
+                        onClick = onContinueToRoles,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .testTag("debug_skip_login_button")
+                    ) {
+                        Text(
+                            text = "Continuar sin cuenta (solo modo DEBUG)",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = PrimaryGreen
+                        )
                     }
-                )
+                }
             }
         }
 
@@ -423,7 +612,7 @@ fun LoginScreen(
                     ),
                     color = PrimaryGreen,
                     modifier = Modifier
-                        .clickable { legalDialogTitle = "Términos y Condiciones" }
+                        .clickable { LegalConfig.openSafeHttpsUrl(context, LegalConfig.termsUrl) }
                         .padding(vertical = 4.dp)
                 )
                 Text(
@@ -439,7 +628,7 @@ fun LoginScreen(
                     ),
                     color = PrimaryGreen,
                     modifier = Modifier
-                        .clickable { legalDialogTitle = "Aviso de Privacidad" }
+                        .clickable { LegalConfig.openSafeHttpsUrl(context, LegalConfig.privacyPolicyUrl) }
                         .padding(vertical = 4.dp)
                 )
             }

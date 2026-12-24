@@ -61,6 +61,7 @@ interface AuthRepository {
     val sessionExpiredFlow: Flow<Boolean>
     suspend fun currentProfile(): RepoResult<UserProfile?>
     suspend fun signInWithGoogleIdToken(idToken: String, rawNonce: String? = null): RepoResult<UserProfile>
+    suspend fun signInWithEmail(email: String, password: String): RepoResult<UserProfile>
     suspend fun sendPhoneOtp(phoneE164: String): RepoResult<Unit>
     suspend fun verifyPhoneOtp(phoneE164: String, otpCode: String): RepoResult<UserProfile>
     suspend fun updateProfile(fullName: String, phone: String, emergencyContact: String): RepoResult<UserProfile>

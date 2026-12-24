@@ -69,12 +69,17 @@ import com.example.ui.theme.SecondaryTerracotta
 import com.example.ui.theme.SurfaceContainer
 import com.example.ui.theme.SurfaceContainerLow
 import com.example.ui.theme.SurfaceContainerLowest
+import com.example.BuildConfig
+import com.example.location.GeoPoint
+import com.example.ui.components.AcambaroLiveMap
 import com.example.ui.theme.SurfaceCream
 
 @Composable
 fun MototaxiRideScreen(
     ride: ActiveMototaxiRide,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    liveRiderLat: Double? = null,
+    liveRiderLng: Double? = null
 ) {
     var dialogMessage by remember { mutableStateOf<Pair<String, String>?>(null) }
 
@@ -143,12 +148,26 @@ fun MototaxiRideScreen(
                         .fillMaxWidth()
                         .height(196.dp)
                 ) {
-                    RemoteImage(
-                        url = DesignAssets.MAP_CENTRO_URL,
-                        contentDescription = "Ubicación en tiempo real del moto-taxi",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
+                    val mapsReady = BuildConfig.MAPS_API_KEY.isNotBlank() &&
+                        !BuildConfig.MAPS_API_KEY.contains("YOUR_", ignoreCase = true)
+                    if (mapsReady) {
+                        AcambaroLiveMap(
+                            riderPoint = if (liveRiderLat != null && liveRiderLng != null) {
+                                GeoPoint(liveRiderLat, liveRiderLng)
+                            } else {
+                                null
+                            },
+                            label = "Viaje en Moto-taxi · ${ride.folio}",
+                            height = 196.dp
+                        )
+                    } else {
+                        RemoteImage(
+                            url = DesignAssets.MAP_CENTRO_URL,
+                            contentDescription = "Ubicación en tiempo real del moto-taxi",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
                     Box(
                         modifier = Modifier
                             .align(Alignment.Center)

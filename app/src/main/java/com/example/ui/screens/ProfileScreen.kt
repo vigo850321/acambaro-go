@@ -63,6 +63,11 @@ import com.example.ui.theme.PrimaryContainer
 import com.example.ui.theme.PrimaryGreen
 import com.example.ui.theme.SecondaryTerracotta
 import com.example.ui.theme.SurfaceContainerLowest
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material.icons.filled.DeleteForever
+import com.example.util.LegalConfig
+import com.example.ui.theme.ErrorContainer
+import com.example.ui.theme.OnErrorContainer
 import com.example.ui.theme.SurfaceCream
 
 @Composable
@@ -73,9 +78,12 @@ fun ProfileScreen(
     onOpenGoPlus: () -> Unit,
     onOpenAvailableServices: () -> Unit = {},
     onOpenSystemStates: () -> Unit = {},
+    onDeleteAccount: () -> Unit = {},
     onNavigateTab: (CustomerTab) -> Unit
 ) {
+    val context = LocalContext.current
     var infoDialog by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var showDeleteConfirm by remember { mutableStateOf(false) }
 
     Scaffold(
         containerColor = SurfaceCream,
@@ -329,18 +337,84 @@ fun ProfileScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         LegalRow("Aviso de privacidad") {
-                            infoDialog = "Aviso de privacidad" to "Acámbaro Go protege tu información personal y la usa exclusivamente para entregas, mandados y viajes locales."
+                            LegalConfig.openSafeHttpsUrl(context, LegalConfig.privacyPolicyUrl)
                         }
                         LegalRow("Términos y condiciones") {
-                            infoDialog = "Términos y condiciones" to "Todos los comercios afiliados ofrecen el mismo precio que en mostrador con 0% de comisión."
+                            LegalConfig.openSafeHttpsUrl(context, LegalConfig.termsUrl)
                         }
                         LegalRow("Política de cancelaciones") {
                             infoDialog = "Política de cancelaciones" to "Puedes cancelar sin costo antes de que el local confirme la preparación de tu pedido."
                         }
                     }
                 }
+
+                // Account Deletion (Google Play Data Safety requirement)
+                Surface(
+                    onClick = { showDeleteConfirm = true },
+                    enabled = !uiState.isDeletingAccount,
+                    shape = RoundedCornerShape(20.dp),
+                    color = ErrorContainer.copy(alpha = 0.7f),
+                    border = BorderStroke(1.dp, OnErrorContainer.copy(alpha = 0.2f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("delete_account_button")
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.DeleteForever,
+                            contentDescription = "Eliminar cuenta",
+                            tint = OnErrorContainer
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = if (uiState.isDeletingAccount) "Eliminando cuenta…" else "Eliminar mi cuenta",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = OnErrorContainer
+                            )
+                            Text(
+                                text = "Borra tus datos personales y cierra sesión de forma permanente.",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = OnErrorContainer.copy(alpha = 0.85f)
+                            )
+                        }
+                    }
+                }
             }
         }
+    }
+
+    if (showDeleteConfirm) {
+        AlertDialog(
+            onDismissRequest = { showDeleteConfirm = false },
+            title = { Text("¿Eliminar tu cuenta?") },
+            text = {
+                Text(
+                    "Esta acción es irreversible: se eliminará tu perfil, tus cupones activos y tu acceso en Acámbaro Go. Los registros fiscales de pedidos completados se conservarán de forma anónima."
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDeleteConfirm = false
+                        onDeleteAccount()
+                    },
+                    modifier = Modifier.testTag("confirm_delete_account_button")
+                ) {
+                    Text("Eliminar definitivamente", color = OnErrorContainer, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteConfirm = false }) {
+                    Text("Cancelar", color = PrimaryGreen)
+                }
+            }
+        )
     }
 
     if (infoDialog != null) {

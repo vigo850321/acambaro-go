@@ -57,6 +57,17 @@ class FakeAuthRepository(
         failWithError?.let { RepoResult.Error(it) }
             ?: RepoResult.Success(profile ?: UserProfile("u1", UserRole.CLIENTE, "Mariana López", "", ""))
 
+    override suspend fun signInWithEmail(
+        email: String,
+        password: String
+    ): RepoResult<UserProfile> {
+        failWithError?.let { return RepoResult.Error(it) }
+        if (email.isBlank() || password.length < 6) {
+            return RepoResult.Error("Correo o contraseña inválidos.", isNetworkError = false)
+        }
+        return RepoResult.Success(profile ?: UserProfile("u1", UserRole.CLIENTE, email.substringBefore("@"), "", ""))
+    }
+
     override suspend fun sendPhoneOtp(phoneE164: String): RepoResult<Unit> =
         failWithError?.let { RepoResult.Error(it) } ?: RepoResult.Success(Unit)
 

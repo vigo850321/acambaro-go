@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -65,6 +66,15 @@ import com.example.ui.theme.SecondaryTerracotta
 import com.example.ui.theme.SurfaceContainer
 import com.example.ui.theme.SurfaceContainerLow
 import com.example.ui.theme.SurfaceContainerLowest
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import com.example.location.GeoPoint
+import com.example.location.LocationTracker
+import kotlinx.coroutines.launch
 import com.example.ui.theme.SurfaceCream
 
 @Composable
@@ -76,9 +86,27 @@ fun MototaxiBookingScreen(
     onSelectZone: (DeliveryZone) -> Unit,
     onSelectPayment: (PaymentMethod) -> Unit,
     onRequestRide: () -> Unit,
+    onPickupGeoCaptured: (GeoPoint) -> Unit = {},
     onNavigateTab: (CustomerTab) -> Unit
 ) {
     val selectedZone = uiState.mototaxiZone
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val captureGps: () -> Unit = {
+        scope.launch {
+            LocationTracker.getCurrentLocation(context)?.let { pt ->
+                onPickupGeoCaptured(pt)
+                onPickupChange("Mi ubicación GPS (%.4f, %.4f)".format(pt.lat, pt.lng))
+            }
+        }
+    }
+    val locationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { grants ->
+        val granted = grants[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+            grants[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        if (granted) captureGps()
+    }
 
     Scaffold(
         containerColor = SurfaceCream,
@@ -174,6 +202,46 @@ fun MototaxiBookingScreen(
                                 .align(Alignment.BottomEnd)
                                 .padding(12.dp)
                         )
+                        Surface(
+                            onClick = {
+                                if (LocationTracker.hasLocationPermission(context)) {
+                                    captureGps()
+                                } else {
+                                    locationPermissionLauncher.launch(
+                                        arrayOf(
+                                            Manifest.permission.ACCESS_FINE_LOCATION,
+                                            Manifest.permission.ACCESS_COARSE_LOCATION
+                                        )
+                                    )
+                                }
+                            },
+                            shape = RoundedCornerShape(999.dp),
+                            color = SurfaceContainerLowest,
+                            border = BorderStroke(1.dp, PrimaryGreen.copy(alpha = 0.4f)),
+                            shadowElevation = 2.dp,
+                            modifier = Modifier
+                                .align(Alignment.BottomStart)
+                                .padding(12.dp)
+                                .heightIn(min = 48.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.MyLocation,
+                                    contentDescription = "Usar mi ubicación GPS",
+                                    tint = PrimaryGreen,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Text(
+                                    text = "Mi ubicación",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = PrimaryGreen
+                                )
+                            }
+                        }
                     }
                 }
 

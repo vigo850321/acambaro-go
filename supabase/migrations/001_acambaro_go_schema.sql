@@ -417,7 +417,7 @@ begin
         raise exception 'INVALID_ZONE';
     end if;
 
-    if p_payment_method not in ('EFECTIVO', 'SPEI') then
+    if p_payment_method not in ('EFECTIVO', 'SPEI', 'TARJETA') then
         raise exception 'INVALID_PAYMENT_METHOD';
     end if;
 

@@ -2,12 +2,17 @@ package com.example.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import android.content.Context
 import com.example.data.AppContainer
 import com.example.data.DesignAssets
 import com.example.data.SampleData
 import com.example.data.repository.RepoResult
 import com.example.data.repository.UserProfile
 import com.example.data.repository.toBusinessMenuProduct
+import com.example.data.supabase.ProductionServices
+import com.example.location.GeoPoint
+import com.example.location.LocationTracker
+import com.example.notifications.AcambaroFirebaseMessagingService
 import com.example.model.AcambaroUiState
 import com.example.model.ActiveMototaxiRide
 import com.example.model.ActiveOrderTracking
@@ -94,6 +99,9 @@ class AcambaroViewModel(
     private var sessionJob: Job? = null
     private var businessRealtimeJob: Job? = null
     private var ordersRealtimeJob: Job? = null
+    private var riderLocationPushJob: Job? = null
+    private var riderLocationObserveJob: Job? = null
+    private var realtimePausedInBackground: Boolean = false
 
     init {
         if (container.isSupabaseEnabled) {
@@ -126,6 +134,24 @@ class AcambaroViewModel(
         startBusinessRealtimeSubscription()
         if (_uiState.value.isAuthenticated) {
             startOrdersRealtimeSubscription()
+        }
+    }
+
+    fun pauseRealtimeSubscriptions() {
+        if (!container.isSupabaseEnabled) return
+        realtimePausedInBackground = true
+        businessRealtimeJob?.cancel()
+        businessRealtimeJob = null
+        stopOrdersRealtimeSubscription()
+    }
+
+    fun resumeRealtimeSubscriptions() {
+        if (!container.isSupabaseEnabled) return
+        val shouldRefresh = realtimePausedInBackground
+        realtimePausedInBackground = false
+        startRealtimeSubscriptions()
+        if (shouldRefresh) {
+            refreshFromBackend()
         }
     }
 
@@ -188,6 +214,10 @@ class AcambaroViewModel(
                 val portalMenu = loadedBusinesses.firstOrNull { it.id == "biz_portal" }?.menu
                     ?.map { it.toBusinessMenuProduct() } ?: state.businessPanel.menuProducts
                 val portalBiz = loadedBusinesses.firstOrNull { it.id == "biz_portal" }
+                val resolvedAuthenticated = when (profileRes) {
+                    is RepoResult.Success -> profileRes.data != null
+                    is RepoResult.Error -> if (profileRes.isSessionExpired) false else state.isAuthenticated
+                }
                 state.copy(
                     isLoadingData = false,
                     userId = profile?.id ?: state.userId,
@@ -196,7 +226,7 @@ class AcambaroViewModel(
                     userPhone = profile?.phone?.ifBlank { state.userPhone } ?: state.userPhone,
                     trustedContact = profile?.emergencyContact?.ifBlank { state.trustedContact } ?: state.trustedContact,
                     selectedRole = profile?.role ?: state.selectedRole,
-                    isAuthenticated = profile != null,
+                    isAuthenticated = resolvedAuthenticated,
                     businesses = loadedBusinesses,
                     orders = (custOrdersRes as? RepoResult.Success)?.data ?: state.orders,
                     coupons = (couponsRes as? RepoResult.Success)?.data ?: state.coupons,
@@ -260,6 +290,35 @@ class AcambaroViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isAuthenticating = true, authError = null, sessionExpired = false) }
             when (val res = container.authRepository.signInWithGoogleIdToken(idToken, rawNonce)) {
+                is RepoResult.Success -> {
+                    applySignedInProfile(res.data)
+                    if (container.isSupabaseEnabled) refreshFromBackend()
+                    onAuthenticated(res.data.role)
+                }
+                is RepoResult.Error -> {
+                    _uiState.update { it.copy(isAuthenticating = false, authError = res.message) }
+                }
+            }
+        }
+    }
+
+    fun signInWithEmail(
+        email: String,
+        password: String,
+        onAuthenticated: (UserRole) -> Unit
+    ) {
+        val cleanEmail = email.trim()
+        if (cleanEmail.isBlank() || !cleanEmail.contains("@")) {
+            _uiState.update { it.copy(authError = "Ingresa un correo electrónico válido.") }
+            return
+        }
+        if (password.isBlank()) {
+            _uiState.update { it.copy(authError = "Ingresa tu contraseña.") }
+            return
+        }
+        viewModelScope.launch {
+            _uiState.update { it.copy(isAuthenticating = true, authError = null, otpError = null, sessionExpired = false) }
+            when (val res = container.authRepository.signInWithEmail(cleanEmail, password)) {
                 is RepoResult.Success -> {
                     applySignedInProfile(res.data)
                     if (container.isSupabaseEnabled) refreshFromBackend()
@@ -945,12 +1004,128 @@ class AcambaroViewModel(
 
     // Local / Business Panel actions
     fun toggleBusinessSoundAlerts() {
+        val nextEnabled = !_uiState.value.businessPanel.soundAlertsEnabled
         _uiState.update { state ->
             state.copy(
                 businessPanel = state.businessPanel.copy(
-                    soundAlertsEnabled = !state.businessPanel.soundAlertsEnabled
+                    soundAlertsEnabled = nextEnabled
                 )
             )
+        }
+        if (container.isSupabaseEnabled) {
+            viewModelScope.launch {
+                ProductionServices.syncSoundPreference(nextEnabled)
+            }
+        }
+    }
+
+    fun startCardPayment(
+        targetType: String,
+        targetId: String,
+        onCheckoutUrl: (String) -> Unit
+    ) {
+        if (!container.isSupabaseEnabled) {
+            _uiState.update {
+                it.copy(paymentFeedbackMessage = "Configura Supabase y las Edge Functions de Mercado Pago/Stripe para pagos con tarjeta.")
+            }
+            return
+        }
+        viewModelScope.launch {
+            _uiState.update { it.copy(isProcessingPayment = true, paymentFeedbackMessage = null, networkError = null) }
+            when (val res = ProductionServices.createPaymentIntent(targetType, targetId)) {
+                is RepoResult.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isProcessingPayment = false,
+                            pendingPaymentCheckoutUrl = res.data.checkoutUrl,
+                            paymentFeedbackMessage = "Completa el pago en la ventana segura. Tus beneficios se activarán automáticamente al confirmarse."
+                        )
+                    }
+                    if (res.data.checkoutUrl.startsWith("https://")) {
+                        onCheckoutUrl(res.data.checkoutUrl)
+                    }
+                }
+                is RepoResult.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isProcessingPayment = false,
+                            networkError = res.message,
+                            sessionExpired = res.isSessionExpired
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    fun clearPendingPaymentUrl() {
+        _uiState.update { it.copy(pendingPaymentCheckoutUrl = null) }
+    }
+
+    fun setPickupGeoPoint(point: GeoPoint) {
+        _uiState.update { it.copy(pickupLat = point.lat, pickupLng = point.lng) }
+    }
+
+    fun startRiderGpsTracking(context: Context, activeOrderId: String? = null) {
+        if (riderLocationPushJob?.isActive == true) return
+        val appContext = context.applicationContext
+        if (!LocationTracker.hasLocationPermission(appContext)) return
+        _uiState.update { it.copy(isRiderGpsActive = true) }
+        riderLocationPushJob = viewModelScope.launch {
+            LocationTracker.foregroundLocationUpdates(appContext, intervalMs = 5_000L).collect { point ->
+                _uiState.update { it.copy(liveRiderLat = point.lat, liveRiderLng = point.lng) }
+                if (container.isSupabaseEnabled) {
+                    ProductionServices.pushRiderLocation(point, activeOrderId)
+                }
+            }
+        }
+    }
+
+    fun stopRiderGpsTracking() {
+        riderLocationPushJob?.cancel()
+        riderLocationPushJob = null
+        _uiState.update { it.copy(isRiderGpsActive = false) }
+    }
+
+    fun startObservingRiderLocation(activeOrderId: String? = null) {
+        if (!container.isSupabaseEnabled || riderLocationObserveJob?.isActive == true) return
+        riderLocationObserveJob = viewModelScope.launch {
+            ProductionServices.observeRiderLocations(activeOrderId).collect { point ->
+                _uiState.update { it.copy(liveRiderLat = point.lat, liveRiderLng = point.lng) }
+            }
+        }
+    }
+
+    fun stopObservingRiderLocation() {
+        riderLocationObserveJob?.cancel()
+        riderLocationObserveJob = null
+    }
+
+    fun deleteAccount(onDeleted: () -> Unit) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isDeletingAccount = true, networkError = null) }
+            if (container.isSupabaseEnabled) {
+                val res = ProductionServices.deleteAccount()
+                if (res is RepoResult.Error) {
+                    _uiState.update { it.copy(isDeletingAccount = false, networkError = res.message) }
+                    return@launch
+                }
+                stopOrdersRealtimeSubscription()
+                stopRiderGpsTracking()
+                stopObservingRiderLocation()
+                container.authRepository.signOut()
+            }
+            _uiState.update {
+                it.copy(
+                    isDeletingAccount = false,
+                    isAuthenticated = false,
+                    userId = null,
+                    otpSent = false,
+                    sessionExpired = false,
+                    authError = null
+                )
+            }
+            onDeleted()
         }
     }
 
@@ -1560,6 +1735,10 @@ class AcambaroViewModel(
         businessRealtimeJob = null
         ordersRealtimeJob?.cancel()
         ordersRealtimeJob = null
+        riderLocationPushJob?.cancel()
+        riderLocationPushJob = null
+        riderLocationObserveJob?.cancel()
+        riderLocationObserveJob = null
         super.onCleared()
     }
 }

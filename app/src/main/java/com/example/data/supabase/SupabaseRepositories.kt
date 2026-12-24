@@ -27,6 +27,7 @@ import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.OtpType
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.Google
+import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.providers.builtin.IDToken
 import io.github.jan.supabase.auth.providers.builtin.OTP
 import io.github.jan.supabase.auth.status.SessionStatus
@@ -43,6 +44,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.encodeToJsonElement
@@ -64,12 +66,7 @@ class SupabaseAuthRepository(
 
     override suspend fun currentProfile(): RepoResult<UserProfile?> = runCatching {
         val user = client.auth.currentUserOrNull() ?: return@runCatching null
-        val dto = client.postgrest.from("profiles")
-            .select {
-                filter { eq("id", user.id) }
-            }
-            .decodeSingleOrNull<ProfileDto>()
-        dto?.toDomain()
+        loadProfileOrFallback(user.id)
     }.fold(
         onSuccess = { RepoResult.Success(it) },
         onFailure = { it.toRepoError() }
@@ -88,12 +85,23 @@ class SupabaseAuthRepository(
         }
         val userId = client.auth.currentUserOrNull()?.id
             ?: throw IllegalStateException("UNAUTHENTICATED")
-        client.postgrest.from("profiles")
-            .select {
-                filter { eq("id", userId) }
-            }
-            .decodeSingle<ProfileDto>()
-            .toDomain()
+        loadProfileOrFallback(userId)
+    }.fold(
+        onSuccess = { RepoResult.Success(it) },
+        onFailure = { it.toRepoError() }
+    )
+
+    override suspend fun signInWithEmail(
+        email: String,
+        password: String
+    ): RepoResult<UserProfile> = runCatching {
+        client.auth.signInWith(Email) {
+            this.email = email.trim()
+            this.password = password
+        }
+        val userId = client.auth.currentUserOrNull()?.id
+            ?: throw IllegalStateException("UNAUTHENTICATED")
+        loadProfileOrFallback(userId)
     }.fold(
         onSuccess = { RepoResult.Success(it) },
         onFailure = { it.toRepoError() }
@@ -119,16 +127,38 @@ class SupabaseAuthRepository(
         )
         val userId = client.auth.currentUserOrNull()?.id
             ?: throw IllegalStateException("UNAUTHENTICATED")
-        client.postgrest.from("profiles")
-            .select {
-                filter { eq("id", userId) }
-            }
-            .decodeSingle<ProfileDto>()
-            .toDomain()
+        loadProfileOrFallback(userId)
     }.fold(
         onSuccess = { RepoResult.Success(it) },
         onFailure = { it.toRepoError() }
     )
+
+    private suspend fun loadProfileOrFallback(userId: String): UserProfile {
+        val existing = runCatching {
+            client.postgrest.from("profiles")
+                .select {
+                    filter { eq("id", userId) }
+                }
+                .decodeSingleOrNull<ProfileDto>()
+        }.getOrNull()
+        if (existing != null) {
+            return existing.toDomain()
+        }
+        val authUser = client.auth.currentUserOrNull()
+        val meta = authUser?.userMetadata
+        val fallbackName = meta?.get("full_name")?.toString()?.trim('"')
+            ?: meta?.get("name")?.toString()?.trim('"')
+            ?: authUser?.email?.substringBefore("@")
+            ?: ""
+        val fallbackPhone = authUser?.phone.orEmpty()
+        return UserProfile(
+            id = userId,
+            role = com.example.model.UserRole.CLIENTE,
+            fullName = fallbackName,
+            phone = fallbackPhone,
+            emergencyContact = ""
+        )
+    }
 
     override suspend fun updateProfile(
         fullName: String,
@@ -336,10 +366,13 @@ class SupabaseBusinessRepository(
         awaitCloseOrCleanup {
             job1.cancel()
             job2.cancel()
-            runCatching { bizChannel.unsubscribe() }
+            runCatching { withTimeoutOrNull(2_000L) { bizChannel.unsubscribe() } }
             runCatching { client.realtime.removeChannel(bizChannel) }
-            runCatching { itemChannel.unsubscribe() }
+            runCatching { withTimeoutOrNull(2_000L) { itemChannel.unsubscribe() } }
             runCatching { client.realtime.removeChannel(itemChannel) }
+            if (client.realtime.subscriptions.isEmpty()) {
+                runCatching { client.realtime.disconnect() }
+            }
         }
     }.catch { /* Realtime errors handled via explicit refresh */ }
 }
@@ -604,8 +637,11 @@ class SupabaseOrderRepository(
         runCatching { channel.subscribe(blockUntilSubscribed = false) }
         awaitCloseOrCleanup {
             job.cancel()
-            runCatching { channel.unsubscribe() }
+            runCatching { withTimeoutOrNull(2_000L) { channel.unsubscribe() } }
             runCatching { client.realtime.removeChannel(channel) }
+            if (client.realtime.subscriptions.isEmpty()) {
+                runCatching { client.realtime.disconnect() }
+            }
         }
     }.catch { /* Realtime disconnect handled on next refresh */ }
 }

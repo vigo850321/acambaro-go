@@ -60,6 +60,8 @@ private enum class PayFilter(val label: String) {
 @Composable
 fun BusinessBalanceScreen(
     state: BusinessPanelState,
+    onBuyBoostPackage: (String) -> Unit = {},
+    isProcessingPayment: Boolean = false,
     onNavigateTab: (BusinessTab) -> Unit
 ) {
     var activeFilter by remember { mutableStateOf(PayFilter.ALL) }
@@ -391,6 +393,59 @@ fun BusinessBalanceScreen(
                                         backgroundColor = PrimaryContainer,
                                         contentColor = OnPrimaryContainer
                                     )
+                                }
+                            }
+                        }
+                    }
+                }
+                // Boost & Membership Packages (server-verified card payment)
+                Surface(
+                    shape = RoundedCornerShape(24.dp),
+                    color = SurfaceContainerLowest,
+                    border = BorderStroke(1.dp, OutlineVariantSage.copy(alpha = 0.6f)),
+                    shadowElevation = 1.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Text(
+                            text = "Paquetes de Impulso y Membresías",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "Activa visibilidad destacada en Inicio. El beneficio se habilita automáticamente al confirmarse el pago con tarjeta.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Surface(
+                                onClick = { onBuyBoostPackage("impulso_semanal") },
+                                enabled = !isProcessingPayment,
+                                shape = RoundedCornerShape(16.dp),
+                                color = PrimaryContainer,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text("Impulso 7 días", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = PrimaryGreen)
+                                    Text("\$99.00 MXN", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = PrimaryGreen)
+                                }
+                            }
+                            Surface(
+                                onClick = { onBuyBoostPackage("impulso_mensual") },
+                                enabled = !isProcessingPayment,
+                                shape = RoundedCornerShape(16.dp),
+                                color = SecondaryContainer,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text("Socio Go 30 días", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = OnSecondaryContainer)
+                                    Text("\$299.00 MXN", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = OnSecondaryContainer)
                                 }
                             }
                         }

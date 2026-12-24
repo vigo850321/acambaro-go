@@ -76,6 +76,8 @@ import com.example.ui.theme.SecondaryTerracotta
 import com.example.ui.theme.SurfaceContainerHigh
 import com.example.ui.theme.SurfaceContainerLow
 import com.example.ui.theme.SurfaceContainerLowest
+import com.example.location.GeoPoint
+import com.example.ui.components.AcambaroLiveMap
 import com.example.ui.theme.SurfaceCream
 
 @Composable
@@ -87,7 +89,9 @@ fun OrderTrackingScreen(
     onSelectTip: (Int) -> Unit,
     onSubmitRating: () -> Unit,
     onReorder: () -> Unit,
-    onOpenSupport: () -> Unit
+    onOpenSupport: () -> Unit,
+    liveRiderLat: Double? = null,
+    liveRiderLng: Double? = null
 ) {
     var whatsappDialog by remember { mutableStateOf(false) }
 
@@ -249,14 +253,28 @@ fun OrderTrackingScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Box(modifier = Modifier.fillMaxWidth()) {
-                        RemoteImage(
-                            url = DesignAssets.MAP_CENTRO_URL,
-                            contentDescription = "Mapa de Acámbaro con ubicación del repartidor",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(210.dp)
-                        )
+                        val mapsReady = BuildConfig.MAPS_API_KEY.isNotBlank() &&
+                            !BuildConfig.MAPS_API_KEY.contains("YOUR_", ignoreCase = true)
+                        if (mapsReady) {
+                            AcambaroLiveMap(
+                                riderPoint = if (liveRiderLat != null && liveRiderLng != null) {
+                                    GeoPoint(liveRiderLat, liveRiderLng)
+                                } else {
+                                    null
+                                },
+                                label = "Seguimiento en vivo · ${tracking.orderNumber}",
+                                height = 210.dp
+                            )
+                        } else {
+                            RemoteImage(
+                                url = DesignAssets.MAP_CENTRO_URL,
+                                contentDescription = "Mapa de Acámbaro con ubicación del repartidor",
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(210.dp)
+                            )
+                        }
                         Column(
                             modifier = Modifier.align(Alignment.Center),
                             horizontalAlignment = Alignment.CenterHorizontally

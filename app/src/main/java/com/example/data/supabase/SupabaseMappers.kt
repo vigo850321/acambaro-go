@@ -217,11 +217,19 @@ internal fun Throwable.toRepoError(): RepoResult.Error {
             "Uno de los platillos se agotó. Actualiza tu carrito."
         raw.contains("FORBIDDEN_ROLE", ignoreCase = true) ->
             "Tu cuenta no tiene permisos para realizar esta acción."
+        raw.contains("Unacceptable audience", ignoreCase = true) ->
+            "GOOGLE_WEB_CLIENT_ID no coincide con el Client ID Web (.apps.googleusercontent.com) registrado en Supabase."
+        raw.contains("nonce", ignoreCase = true) ->
+            "Error de verificación de sesión con Google (nonce). Intenta de nuevo."
+        raw.contains("Unsupported phone provider", ignoreCase = true) ||
+            raw.contains("phone_provider_disabled", ignoreCase = true) ||
+            raw.contains("sms", ignoreCase = true) && raw.contains("disabled", ignoreCase = true) ->
+            "El inicio de sesión por SMS no está activado en tu proyecto de Supabase."
         raw.contains("Unable to resolve host", ignoreCase = true) ||
             raw.contains("Failed to connect", ignoreCase = true) ||
             raw.contains("timeout", ignoreCase = true) ->
             "Sin conexión a internet. Revisa tu red e intenta de nuevo."
-        raw.isNotBlank() -> raw.take(140)
+        raw.isNotBlank() -> raw.take(160)
         else -> "Error inesperado de red. Intenta nuevamente."
     }
     return RepoResult.Error(

@@ -319,48 +319,13 @@ fun CheckoutScreen(
                         onClick = { onSelectPayment(PaymentMethod.SPEI) }
                     )
 
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = SurfaceContainer,
-                        border = BorderStroke(1.dp, OutlineVariantSage.copy(alpha = 0.6f)),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .alpha(0.7f)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(14.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.CreditCard,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Column {
-                                    Text(
-                                        "Tarjeta: próximamente",
-                                        style = MaterialTheme.typography.labelLarge,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                    Text(
-                                        "Disponible muy pronto en Acámbaro Go",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                            PillBadge(
-                                text = "Pronto",
-                                backgroundColor = SecondaryContainer,
-                                contentColor = SecondaryTerracotta
-                            )
-                        }
-                    }
+                    PaymentMethodOption(
+                        title = PaymentMethod.TARJETA.title,
+                        subtitle = PaymentMethod.TARJETA.subtitle,
+                        icon = Icons.Filled.CreditCard,
+                        selected = uiState.selectedPayment == PaymentMethod.TARJETA,
+                        onClick = { onSelectPayment(PaymentMethod.TARJETA) }
+                    )
                 }
             }
 

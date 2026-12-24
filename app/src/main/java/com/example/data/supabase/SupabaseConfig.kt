@@ -8,6 +8,8 @@ import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.realtime.Realtime
 import io.github.jan.supabase.storage.Storage
 import io.ktor.client.engine.okhttp.OkHttp
+import java.util.concurrent.TimeUnit
+import kotlin.time.Duration.Companion.seconds
 
 object SupabaseConfig {
     val url: String
@@ -39,10 +41,19 @@ object SupabaseConfig {
                 supabaseUrl = url,
                 supabaseKey = anonKey
             ) {
-                httpEngine = OkHttp.create()
+                httpEngine = OkHttp.create {
+                    config {
+                        pingInterval(25, TimeUnit.SECONDS)
+                        retryOnConnectionFailure(true)
+                    }
+                }
                 install(Auth)
                 install(Postgrest)
-                install(Realtime)
+                install(Realtime) {
+                    // Avoid aggressive 7s reconnect spam on background/offline networks
+                    reconnectDelay = 30.seconds
+                    disconnectOnNoSubscriptions = true
+                }
                 install(Storage)
             }.also { cachedClient = it }
         }

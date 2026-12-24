@@ -59,10 +59,12 @@ import com.example.ui.theme.SurfaceCream
 fun GoPlusCheckoutScreen(
     onBack: () -> Unit,
     onActivatePlan: (GoPlusPlan, String) -> Unit,
+    onPayWithCard: ((GoPlusPlan) -> Unit)? = null,
+    isProcessingPayment: Boolean = false,
     onNavigateTab: (CustomerTab) -> Unit
 ) {
     var selectedPlan by remember { mutableStateOf(GoPlusPlan.MENSUAL) }
-    var selectedPayment by remember { mutableStateOf("SPEI") }
+    var selectedPayment by remember { mutableStateOf("TARJETA") }
 
     val benefits = listOf(
         "4 envíos gratis al mes en locales en Zona 1 y Zona 2 (compra mínima \$120 MXN; no aplica en Moto-taxi).",
@@ -215,26 +217,8 @@ fun GoPlusCheckoutScreen(
                         GoPlusPayRow("Efectivo en tu próximo pedido", Icons.Filled.Payments, selectedPayment == "Efectivo") {
                             selectedPayment = "Efectivo"
                         }
-                        Surface(
-                            shape = RoundedCornerShape(14.dp),
-                            color = SurfaceContainer,
-                            border = BorderStroke(1.dp, OutlineVariantSage),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .alpha(0.7f)
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(14.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Icon(Icons.Filled.CreditCard, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Text(
-                                    "Tarjeta: próximamente",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
+                        GoPlusPayRow("Tarjeta / Mercado Pago (pago seguro)", Icons.Filled.CreditCard, selectedPayment == "TARJETA") {
+                            selectedPayment = "TARJETA"
                         }
                     }
                 }
@@ -276,10 +260,22 @@ fun GoPlusCheckoutScreen(
                 }
 
                 PrimaryOrangeButton(
-                    text = "Activar Acámbaro Go Plus · ${selectedPlan.formattedPrice}",
+                    text = if (isProcessingPayment) {
+                        "Preparando pago seguro…"
+                    } else if (selectedPayment == "TARJETA") {
+                        "Pagar con tarjeta · ${selectedPlan.formattedPrice}"
+                    } else {
+                        "Activar Acámbaro Go Plus · ${selectedPlan.formattedPrice}"
+                    },
                     leadingIcon = Icons.Filled.WorkspacePremium,
                     testTag = "go_plus_activate_button",
-                    onClick = { onActivatePlan(selectedPlan, selectedPayment) }
+                    onClick = {
+                        if (selectedPayment == "TARJETA" && onPayWithCard != null) {
+                            onPayWithCard(selectedPlan)
+                        } else {
+                            onActivatePlan(selectedPlan, selectedPayment)
+                        }
+                    }
                 )
             }
         }

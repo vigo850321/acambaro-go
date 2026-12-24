@@ -62,6 +62,7 @@ enum class DeliveryZone(
 
 enum class PaymentMethod(val title: String, val subtitle: String) {
     EFECTIVO("Efectivo al recibir", "Paga directo al repartidor"),
+    TARJETA("Tarjeta / Mercado Pago", "Débito, crédito o pago digital seguro"),
     SPEI("Transferencia SPEI", "Te mostramos la CLABE al confirmar")
 }
 
@@ -249,7 +250,19 @@ data class AcambaroUiState(
     val networkError: String? = null,
     val sessionExpired: Boolean = false,
     val isUploadingPhoto: Boolean = false,
-    val photoUploadError: String? = null
+    val photoUploadError: String? = null,
+    // Production: Payments, Live GPS, Account Deletion
+    val isProcessingPayment: Boolean = false,
+    val pendingPaymentCheckoutUrl: String? = null,
+    val paymentFeedbackMessage: String? = null,
+    val liveRiderLat: Double? = null,
+    val liveRiderLng: Double? = null,
+    val pickupLat: Double? = null,
+    val pickupLng: Double? = null,
+    val dropoffLat: Double? = null,
+    val dropoffLng: Double? = null,
+    val isRiderGpsActive: Boolean = false,
+    val isDeletingAccount: Boolean = false
 ) {
     val cartItemCount: Int get() = cart.sumOf { it.quantity }
     val cartSubtotal: Double get() = cart.sumOf { it.item.price * it.quantity }
